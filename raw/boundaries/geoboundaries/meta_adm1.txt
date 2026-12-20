@@ -1,0 +1,2 @@
+14 OpenStreetMap, Wambacher Open Data Commons Open Database License 1.0 2017
+https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/UZB/ADM1/geoBoundaries-UZB-ADM1.geojson

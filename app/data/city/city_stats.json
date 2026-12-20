@@ -1,0 +1,180 @@
+{
+  "generated": "2026-12-19",
+  "osm_data_timestamp": "2026-12-19T13:35:08Z",
+  "source": "OpenStreetMap via Overpass API",
+  "license": "ODbL 1.0",
+  "attribution": "© OpenStreetMap contributors (ODbL)",
+  "height_rule": {
+    "tag": "height tag (m)",
+    "levels": "building:levels x 3.2 m",
+    "default": "apartments 15 m, residential 9 m, other 6 m"
+  },
+  "areas": {
+    "yangihayot": {
+      "name": "Yangi hayot Tumani",
+      "name_ru": "Янгихаётский район",
+      "osm_relation": 12030887,
+      "bbox": [
+        69.17395,
+        41.16355,
+        69.30735,
+        41.24073
+      ],
+      "demo_core": {
+        "bbox": [
+          69.18489,
+          41.20923,
+          69.22076,
+          41.23619
+        ],
+        "center": [
+          69.20282,
+          41.22271
+        ],
+        "buildings_7plus_floors_in_window": 377,
+        "note": "3x3 km window with most >=7-floor buildings; suggested initial camera view"
+      },
+      "area_km2": 42.2,
+      "buildings": 16373,
+      "built_footprint_km2": 5.602,
+      "built_footprint_share": 0.1327,
+      "buildings_with_height_or_levels": 1492,
+      "share_with_height_or_levels": 0.0911,
+      "height_source_counts": {
+        "tag": 29,
+        "levels": 1463,
+        "default": 14881
+      },
+      "buildings_9plus_floors": 233,
+      "max_height_m": 60.8,
+      "apartments_count": 67,
+      "apartments_with_levels": 50,
+      "mean_levels_apartments": 7.96,
+      "building_types_top": {
+        "yes": 16072,
+        "house": 102,
+        "construction": 73,
+        "apartments": 67,
+        "industrial": 13,
+        "greenhouse": 13,
+        "school": 6,
+        "garage": 5,
+        "terrace": 4,
+        "kindergarten": 4
+      },
+      "schools_osm": 18,
+      "kindergartens_osm": 17,
+      "clinics_osm": 2,
+      "hospitals_osm": 4,
+      "doctors_osm": 4,
+      "health_total_osm": 10,
+      "green_area_km2": 0.692,
+      "green_share": 0.0164,
+      "green_features": 96,
+      "water_features": 306,
+      "road_features": 1359,
+      "road_length_km": {
+        "living_street": 149.9,
+        "rail": 56.5,
+        "trunk": 46.6,
+        "tertiary": 41.5,
+        "residential": 34.5,
+        "secondary": 19.5,
+        "primary": 14.9,
+        "subway": 13.5,
+        "unclassified": 12.6
+      },
+      "note": "OSM completeness varies; counts of social facilities are OSM-mapped objects, not official registers."
+    },
+    "sergeli": {
+      "name": "Sergeli tumani",
+      "name_ru": "Сергелийский район",
+      "osm_relation": 2447546,
+      "bbox": [
+        69.19495,
+        41.19274,
+        69.32123,
+        41.27148
+      ],
+      "demo_core": {
+        "bbox": [
+          69.20876,
+          41.21369,
+          69.24464,
+          41.24064
+        ],
+        "center": [
+          69.2267,
+          41.22717
+        ],
+        "buildings_7plus_floors_in_window": 247,
+        "note": "3x3 km window with most >=7-floor buildings; suggested initial camera view"
+      },
+      "area_km2": 51.49,
+      "buildings": 28586,
+      "built_footprint_km2": 9.356,
+      "built_footprint_share": 0.1817,
+      "buildings_with_height_or_levels": 1839,
+      "share_with_height_or_levels": 0.0643,
+      "height_source_counts": {
+        "tag": 200,
+        "levels": 1639,
+        "default": 26747
+      },
+      "buildings_9plus_floors": 419,
+      "max_height_m": 57.6,
+      "apartments_count": 285,
+      "apartments_with_levels": 281,
+      "mean_levels_apartments": 7.98,
+      "building_types_top": {
+        "yes": 27734,
+        "apartments": 285,
+        "house": 140,
+        "roof": 103,
+        "construction": 100,
+        "detached": 55,
+        "industrial": 32,
+        "greenhouse": 26,
+        "terrace": 26,
+        "hangar": 22
+      },
+      "schools_osm": 27,
+      "kindergartens_osm": 22,
+      "clinics_osm": 5,
+      "hospitals_osm": 2,
+      "doctors_osm": 11,
+      "health_total_osm": 18,
+      "green_area_km2": 0.893,
+      "green_share": 0.0173,
+      "green_features": 364,
+      "water_features": 302,
+      "road_features": 2119,
+      "road_length_km": {
+        "living_street": 260.2,
+        "rail": 93.5,
+        "primary": 51.2,
+        "residential": 38.4,
+        "tertiary": 32.0,
+        "trunk": 29.2,
+        "secondary": 18.1,
+        "unclassified": 15.8,
+        "subway": 14.5
+      },
+      "note": "OSM completeness varies; counts of social facilities are OSM-mapped objects, not official registers."
+    }
+  },
+  "file_sizes_bytes": {
+    "yangihayot_boundary": 4141,
+    "yangihayot_buildings": 4792099,
+    "yangihayot_roads": 414186,
+    "yangihayot_green": 40629,
+    "yangihayot_water": 81465,
+    "yangihayot_poi": 10230,
+    "sergeli_boundary": 5866,
+    "sergeli_buildings": 8221879,
+    "sergeli_roads": 650370,
+    "sergeli_green": 139382,
+    "sergeli_water": 104337,
+    "sergeli_poi": 15847
+  }
+}

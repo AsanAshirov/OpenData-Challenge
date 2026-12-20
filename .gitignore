@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+pipeline/out/
+vendor_src/node_modules/
+reference_and_info/
+*.blend1
+.claude/

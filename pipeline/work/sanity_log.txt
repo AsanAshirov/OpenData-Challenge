@@ -1,0 +1,111 @@
+orgs_quality
+ok                  152
+unreliable           28
+no_polygon           13
+low_city_polygon     13
+preschool rows 206 with orgs 193 with children 206
+        orgs_state  orgs_nonstate    orgs  region_children_2024  region_orgs_2024  region_places_2024
+region                                                                                               
+1703         544.0         2356.0  2900.0              246139.0            4324.0            303822.0
+1706         481.0         1286.0  1767.0              133046.0            2153.0            167055.0
+1708         222.0         1029.0  1251.0              104983.0            1709.0            121177.0
+1710         397.0         2285.0  2682.0              202791.0            4216.0            245821.0
+1712         241.0         1099.0  1340.0               73487.0            1466.0             91170.0
+1714         581.0         1976.0  2557.0              209041.0            3962.0            251887.0
+1718         662.0         2359.0  3021.0              267273.0            4507.0            311802.0
+1722         439.0         1895.0  2334.0              182381.0            3077.0            196867.0
+1724         140.0          532.0   672.0               63443.0            1145.0             78806.0
+1726         342.0           90.0   432.0              162083.0            1047.0            194169.0
+1727         606.0          998.0  1604.0              167769.0            2340.0            205423.0
+1730         768.0         2197.0  2965.0              284628.0            4189.0            315697.0
+1733         314.0         1148.0  1462.0              129240.0            2049.0            150271.0
+1735         485.0         1150.0  1635.0              123690.0            1874.0            149076.0
+health rows 17240
+                                                n_soato    y0    y1
+indicator                                                          
+doctors                                             206  2010  2025
+hospital_beds                                       205  2010  2025
+hospitals                                           205  2010  2025
+moh_registry_ambulator_poliklinika                  206  2026  2026
+moh_registry_boshqalar                              206  2026  2026
+moh_registry_ixtisoslashgan_markaz_dispanser        206  2026  2026
+moh_registry_jami                                   206  2026  2026
+moh_registry_kop_tarmoqli_markaziy_poliklinika      206  2026  2026
+moh_registry_kutubxona_muzey_ombor_avtokorxona      206  2026  2026
+moh_registry_malaka_oshirish_markazi                206  2026  2026
+moh_registry_oilaviy_poliklinika                    206  2026  2026
+moh_registry_oilaviy_shifokorlik_punkti             206  2026  2026
+moh_registry_oits_markazi                           206  2026  2026
+moh_registry_olat_profilaktikasi_markazi            206  2026  2026
+moh_registry_oliy_talim                             206  2026  2026
+moh_registry_patologik_anatomiya_markazi            206  2026  2026
+moh_registry_population_denominator                 206  2026  2026
+moh_registry_qishloq_uchastka_shifoxonasi           206  2026  2026
+moh_registry_qon_quyish_markazi                     206  2026  2026
+moh_registry_sanitariya_epidemiologiya              206  2026  2026
+moh_registry_shifoxona                              206  2026  2026
+moh_registry_sihatgoh                               206  2026  2026
+moh_registry_stomatologiya                          206  2026  2026
+moh_registry_sud_tibbiy_ekspertiza                  206  2026  2026
+moh_registry_tez_tibbiy_yordam_markazi              206  2026  2026
+outpatient_clinics                                  206  2010  2025
+
+== population coverage by indicator (n districts, years)
+                      n    y0    y1
+indicator                          
+arrivals            206  2010  2025
+births              206  2010  2025
+deaths              206  2010  2025
+departures          206  2010  2025
+natural_increase    206  2010  2025
+net_migration       206  2010  2025
+population_age_0_2  206  2010  2026
+population_age_3_5  206  2010  2026
+population_rural    167  2010  2026
+population_total    206  2010  2026
+population_urban    206  2010  2026
+2015: sum districts 31,654,600 vs national 31,654,600 diff 0 (193 districts)
+2020: sum districts 34,585,000 vs national 34,585,000 diff 0 (203 districts)
+2025: sum districts 38,321,600 vs national 38,321,600 diff 0 (206 districts)
+2026: sum districts 39,023,600 vs national 39,023,600 diff 0 (206 districts)
+births 2024 districts 926422.0 national 926422.0
+arrivals 2024 districts 241796.0 national 241796.0
+departures 2024 districts 250409.0 national 250409.0
+deaths 2024 districts 174413.0 national 174413.0
+Yangihayot (1726292) population years: 2021 - 2026 {2021: 113200.0, 2022: 131300.0, 2023: 141400.0, 2024: 153100.0, 2025: 164800.0, 2026: 175200.0}
+YoY breaks >15%:
+                                           geo_id    soato  year     value       yoy
+6453                jizzax_viloyati/zarbdor_tuman  1708220  2018   74200.0  0.253378
+9556         qashqadaryo_viloyati/chiroqchi_tuman  1710242  2023  268600.0 -0.384227
+9732        qashqadaryo_viloyati/shahrisabz_tuman  1710245  2018  224200.0 -0.342136
+18539          surxondaryo_viloyati/qiziriq_tuman  1722215  2020  106800.0 -0.335408
+22878               toshkent_shahri/sirgali_tuman  1726283  2021  190200.0 -0.333333
+23272            toshkent_shahri/yangihayot_tuman  1726292  2022  131300.0  0.159894
+23783           toshkent_viloyati/ohangaron_tuman  1727212  2018  101000.0 -0.266521
+24688            toshkent_viloyati/zangiota_tuman  1727237  2018  219900.0 -0.651561
+25593        toshkent_viloyati/ortachirchiq_tuman  1727253  2018  149000.0 -0.210387
+25955            toshkent_viloyati/yangiyol_tuman  1727259  2018  205400.0 -0.240385
+31252              xorazm_viloyati/hazorasp_tuman  1733220  2021  201400.0 -0.203323
+31674                  xorazm_viloyati/xiva_tuman  1733226  2018  152200.0 -0.347341
+33262  qoraqalpogiston_respublikasi/kegeyli_tuman  1735212  2020   72800.0 -0.191111
+34652  qoraqalpogiston_respublikasi/xojayli_tuman  1735236  2018  146400.0 -0.330284
+series starting after 2010: {'1710240': 2023, '1710405': 2018, '1712412': 2020, '1722203': 2020, '1726292': 2021, '1727265': 2018, '1727401': 2018, '1727415': 2018, '1727424': 2018, '1733221': 2021, '1733406': 2018, '1735209': 2020, '1735228': 2018}
+
+== housing coverage
+                                                 n    y0    y1
+indicator                            level                    
+apartment_building_area_commissioned national    1  2010  2025
+                                     region     14  2010  2025
+apartments_commissioned_in_mkd       national    1  2010  2025
+                                     region     14  2010  2025
+housing_area_commissioned            district  206  2010  2025
+                                     national    1  2010  2025
+                                     region     14  2010  2025
+housing_area_per_1000_pop            national    1  2000  2025
+                                     region     14  2000  2025
+individual_housing_area_commissioned national    1  2010  2025
+                                     region     14  2010  2025
+residential_buildings_commissioned   district  206  2010  2025
+                                     national    1  2010  2025
+                                     region     14  2010  2025
+housing district soato matched to crosswalk: 206

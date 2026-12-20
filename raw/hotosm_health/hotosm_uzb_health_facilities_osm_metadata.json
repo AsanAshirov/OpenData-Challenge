@@ -1,0 +1,201 @@
+{
+  "type": "Collection",
+  "id": "hotosm_uzb_health_facilities",
+  "stac_version": "1.1.0",
+  "description": "Health facilities: hospitals, clinics, pharmacies, doctors, and dentists tagged via `amenity` or `healthcare`. Useful for service-access analysis, emergency response, and healthcare gap mapping.\n\nCoverage reflects where volunteer mappers have been active. Urban areas are usually well represented, remote areas may be sparse. Cross-check critical decisions with local field knowledge.\n\n- Source: [OpenStreetMap](https://www.openstreetmap.org), a free, collaborative world map\n- Tags: [amenity](https://wiki.openstreetmap.org/wiki/Key:amenity), [healthcare](https://wiki.openstreetmap.org/wiki/Key:healthcare)\n- Part of the [country exports on HDX](https://data.humdata.org/organization/hot/) by [HOT](https://www.hotosm.org/)\n",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "title": "Open Database License (ODC-ODbL)"
+    },
+    {
+      "rel": "item",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/health_facilities/hotosm_uzb_health_facilities_osm_item.json",
+      "type": "application/json",
+      "title": "Health Facilities of Uzbekistan"
+    },
+    {
+      "rel": "self",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/health_facilities/hotosm_uzb_health_facilities_osm_metadata.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.humdata.org/dataset/hotosm_uzb_health_facilities",
+      "title": "HDX dataset"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/health_facilities/hotosm_uzb_health_facilities_report.html",
+      "type": "text/html",
+      "title": "Dataset page"
+    },
+    {
+      "rel": "related",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/buildings/hotosm_uzb_buildings_osm_metadata.json",
+      "type": "application/json",
+      "title": "Buildings"
+    },
+    {
+      "rel": "related",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/roads/hotosm_uzb_roads_osm_metadata.json",
+      "type": "application/json",
+      "title": "Roads"
+    },
+    {
+      "rel": "related",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/waterways/hotosm_uzb_waterways_osm_metadata.json",
+      "type": "application/json",
+      "title": "Waterways"
+    },
+    {
+      "rel": "related",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/railways/hotosm_uzb_railways_osm_metadata.json",
+      "type": "application/json",
+      "title": "Railways"
+    },
+    {
+      "rel": "related",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/education_facilities/hotosm_uzb_education_facilities_osm_metadata.json",
+      "type": "application/json",
+      "title": "Education Facilities"
+    },
+    {
+      "rel": "related",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/populated_places/hotosm_uzb_populated_places_osm_metadata.json",
+      "type": "application/json",
+      "title": "Populated Places"
+    },
+    {
+      "rel": "related",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/financial_services/hotosm_uzb_financial_services_osm_metadata.json",
+      "type": "application/json",
+      "title": "Financial Services"
+    },
+    {
+      "rel": "related",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/airports/hotosm_uzb_airports_osm_metadata.json",
+      "type": "application/json",
+      "title": "Airports"
+    },
+    {
+      "rel": "related",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/sea_ports/hotosm_uzb_sea_ports_osm_metadata.json",
+      "type": "application/json",
+      "title": "Ports and Ferry Terminals"
+    },
+    {
+      "rel": "related",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/points_of_interest/hotosm_uzb_points_of_interest_osm_metadata.json",
+      "type": "application/json",
+      "title": "Points of Interest"
+    },
+    {
+      "rel": "related",
+      "href": "https://production-raw-data-api.s3.amazonaws.com/ISO3/UZB/cultural_places/hotosm_uzb_cultural_places_osm_metadata.json",
+      "type": "application/json",
+      "title": "Cultural Places"
+    }
+  ],
+  "oex:dataset": "hotosm_uzb_health_facilities",
+  "item_assets": {
+    "geojson": {
+      "title": "GeoJSON",
+      "type": "application/zip",
+      "roles": [
+        "data"
+      ]
+    },
+    "gpkg": {
+      "title": "GeoPackage",
+      "type": "application/zip",
+      "roles": [
+        "data"
+      ]
+    },
+    "kml": {
+      "title": "KML",
+      "type": "application/zip",
+      "roles": [
+        "data"
+      ]
+    },
+    "shp": {
+      "title": "Shapefile",
+      "type": "application/zip",
+      "roles": [
+        "data"
+      ]
+    },
+    "geoparquet": {
+      "title": "GeoParquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ]
+    },
+    "pmtiles": {
+      "title": "Vector Tiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual",
+        "overview"
+      ]
+    }
+  },
+  "title": "Health Facilities of Uzbekistan",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          55.97297402499481,
+          37.15704423792043,
+          73.2418990896195,
+          45.608057965222216
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-02T00:00:00Z",
+          "2026-12-02T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "license": "ODbL-1.0",
+  "keywords": [
+    "geodata",
+    "health",
+    "health facilities"
+  ],
+  "providers": [
+    {
+      "name": "OpenStreetMap (Geofabrik UZB 2026-12-02)",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    }
+  ],
+  "summaries": {
+    "oex:category": [
+      "health_facilities"
+    ],
+    "oex:source": [
+      "osm"
+    ]
+  }
+}

@@ -1,0 +1,649 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-19T13:41:20Z",
+    "timestamp_areas_base": "2026-12-19T08:43:35Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 4225615589,
+  "lat": 41.2007976,
+  "lon": 69.2110659,
+  "tags": {
+    "addr:street": "Кургантепа улица",
+    "amenity": "doctors",
+    "name": "Клиника LOR-UZD"
+  }
+},
+{
+  "type": "node",
+  "id": 4556721390,
+  "lat": 41.2017735,
+  "lon": 69.2215214,
+  "tags": {
+    "amenity": "kindergarten"
+  }
+},
+{
+  "type": "node",
+  "id": 5508957422,
+  "lat": 41.2022952,
+  "lon": 69.2246590,
+  "tags": {
+    "addr:street": "Sputnik 6.1",
+    "amenity": "clinic",
+    "email": "nevroservis@mail.ru",
+    "internet_access": "wlan",
+    "name": "НевроСервис",
+    "name:en": "NevroServis (Sergeli)",
+    "opening_hours": "Mo-Sa 08:00-17:00",
+    "phone": "+998712580360",
+    "website": "http://www.Nevroservis.uz"
+  }
+},
+{
+  "type": "node",
+  "id": 5752282421,
+  "lat": 41.1956214,
+  "lon": 69.2122552,
+  "tags": {
+    "amenity": "doctors",
+    "name": "Roddom",
+    "name:en": "Raddom"
+  }
+},
+{
+  "type": "node",
+  "id": 5831908085,
+  "lat": 41.1992428,
+  "lon": 69.2230873,
+  "tags": {
+    "addr:housenumber": "355",
+    "amenity": "kindergarten",
+    "name": "Детский сад 355",
+    "opening_hours": "Mo-Fr 07:00-17:30"
+  }
+},
+{
+  "type": "node",
+  "id": 10230944914,
+  "lat": 41.1991234,
+  "lon": 69.2123462,
+  "tags": {
+    "amenity": "doctors",
+    "contact:phone": "+998 71 205 17 83;+998 90 004 55 57",
+    "contact:website": "https://lab-net.uz/",
+    "healthcare": "laboratory",
+    "name": "Labnet",
+    "name:en": "Labnet",
+    "opening_hours": "Mo-Sa 07:30-16:30"
+  }
+},
+{
+  "type": "node",
+  "id": 13597445170,
+  "lat": 41.2002906,
+  "lon": 69.2182913,
+  "tags": {
+    "amenity": "kindergarten",
+    "education": "kindergarten",
+    "name": "351-sonli Maktabgacha ta'lim tashkiloti",
+    "name:ru": "Детский сад №351"
+  }
+},
+{
+  "type": "way",
+  "id": 87695698,
+  "center": {
+    "lat": 41.1774676,
+    "lon": 69.2473334
+  },
+  "tags": {
+    "addr:country": "UZ",
+    "addr:housenumber": "1",
+    "amenity": "school",
+    "name": "Школа №292",
+    "name:ru": "Школа №292",
+    "operator": "O‘zbekiston Respublikasi maktabgacha va maktab ta'limi vazirligi"
+  }
+},
+{
+  "type": "way",
+  "id": 99660884,
+  "center": {
+    "lat": 41.1976112,
+    "lon": 69.2146210
+  },
+  "tags": {
+    "addr:housenumber": "24",
+    "addr:place": "Birodarlik (Sputnik) 5 daxasi",
+    "amenity": "doctors",
+    "building": "yes",
+    "healthcare": "doctor",
+    "name": "Центральная диагностическая поликлиника Сергелийского района №37",
+    "name:ru": "Центральная диагностическая поликлиника Сергелийского района №#37"
+  }
+},
+{
+  "type": "way",
+  "id": 105854419,
+  "center": {
+    "lat": 41.1832495,
+    "lon": 69.2560601
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "name": "Детский сад",
+    "name:ru": "Детский сад"
+  }
+},
+{
+  "type": "way",
+  "id": 121410885,
+  "center": {
+    "lat": 41.2035299,
+    "lon": 69.2284667
+  },
+  "tags": {
+    "amenity": "hospital",
+    "barrier": "fence",
+    "healthcare": "hospital",
+    "name": "Наркологическая больница",
+    "name:ru": "Наркологическая больница"
+  }
+},
+{
+  "type": "way",
+  "id": 121410889,
+  "center": {
+    "lat": 41.2027992,
+    "lon": 69.2266133
+  },
+  "tags": {
+    "amenity": "hospital",
+    "barrier": "fence",
+    "healthcare": "hospital",
+    "name": "Городской КВД",
+    "name:ru": "Городской КВД"
+  }
+},
+{
+  "type": "way",
+  "id": 160319699,
+  "center": {
+    "lat": 41.1981456,
+    "lon": 69.2096772
+  },
+  "tags": {
+    "addr:country": "UZ",
+    "amenity": "school",
+    "name": "Школа №285",
+    "name:ru": "Школа №285",
+    "operator": "O‘zbekiston Respublikasi maktabgacha va maktab ta'limi vazirligi",
+    "ref": "285"
+  }
+},
+{
+  "type": "way",
+  "id": 171005012,
+  "center": {
+    "lat": 41.2032470,
+    "lon": 69.2334285
+  },
+  "tags": {
+    "amenity": "hospital",
+    "barrier": "wall",
+    "healthcare:speciality": "psychiatry",
+    "landuse": "commercial",
+    "name": "Областной Психиатрической Диспансер",
+    "name:en": "Regional Psychiatric Dispensary",
+    "name:ru": "Областной Психиатрической Диспансер",
+    "old_name:ru": "Профилакторий Летного Состава"
+  }
+},
+{
+  "type": "way",
+  "id": 171980239,
+  "center": {
+    "lat": 41.2352854,
+    "lon": 69.1909002
+  },
+  "tags": {
+    "addr:country": "UZ",
+    "amenity": "school",
+    "name": "32-maktab",
+    "name:ru": "школа №32",
+    "operator": "O‘zbekiston Respublikasi maktabgacha va maktab ta'limi vazirligi",
+    "ref": "32"
+  }
+},
+{
+  "type": "way",
+  "id": 183817023,
+  "center": {
+    "lat": 41.2072371,
+    "lon": 69.2165476
+  },
+  "tags": {
+    "addr:country": "UZ",
+    "amenity": "school",
+    "name": "8-maktab",
+    "name:ru": "Школа № 8",
+    "operator": "O‘zbekiston Respublikasi maktabgacha va maktab ta'limi vazirligi",
+    "ref": "8"
+  }
+},
+{
+  "type": "way",
+  "id": 187924937,
+  "center": {
+    "lat": 41.1957306,
+    "lon": 69.2306068
+  },
+  "tags": {
+    "addr:place": "Birodarlik (Sputnik) 11 daxasi",
+    "amenity": "kindergarten"
+  }
+},
+{
+  "type": "way",
+  "id": 189907212,
+  "center": {
+    "lat": 41.2002646,
+    "lon": 69.2285260
+  },
+  "tags": {
+    "addr:country": "UZ",
+    "addr:place": "Birodarlik (Sputnik) 10 daxasi",
+    "amenity": "school",
+    "building": "service",
+    "name": "ДЮСШ-16",
+    "operator": "O‘zbekiston Respublikasi maktabgacha va maktab ta'limi vazirligi"
+  }
+},
+{
+  "type": "way",
+  "id": 442002277,
+  "center": {
+    "lat": 41.1947484,
+    "lon": 69.2118220
+  },
+  "tags": {
+    "addr:place": "Birodarlik (Sputnik) 17 daxasi",
+    "amenity": "school",
+    "name": "Школа №304",
+    "name:ru": "Школа №304",
+    "operator": "O‘zbekiston Respublikasi maktabgacha va maktab ta'limi vazirligi"
+  }
+},
+{
+  "type": "way",
+  "id": 445686129,
+  "center": {
+    "lat": 41.2051968,
+    "lon": 69.2302285
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "name": "Детский сад №459",
+    "name:ru": "Детский сад №459",
+    "ref": "459"
+  }
+},
+{
+  "type": "way",
+  "id": 445686131,
+  "center": {
+    "lat": 41.2037784,
+    "lon": 69.2268718
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "name": "логопедический сад"
+  }
+},
+{
+  "type": "way",
+  "id": 564069608,
+  "center": {
+    "lat": 41.1960537,
+    "lon": 69.2131846
+  },
+  "tags": {
+    "amenity": "hospital",
+    "name": "Tug'uruqxona 1",
+    "name:ru": "Родильный дом №1"
+  }
+},
+{
+  "type": "way",
+  "id": 586285339,
+  "center": {
+    "lat": 41.1963699,
+    "lon": 69.2262502
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "barrier": "fence"
+  }
+},
+{
+  "type": "way",
+  "id": 586326407,
+  "center": {
+    "lat": 41.2084373,
+    "lon": 69.2165345
+  },
+  "tags": {
+    "addr:place": "Sirg'ali 1 daxasi",
+    "alt_name": "305-maktab",
+    "amenity": "kindergarten",
+    "name": "305-MTT «Ziyo»",
+    "name:ru": "Детский сад №305 «Ziyo»",
+    "ref": "305"
+  }
+},
+{
+  "type": "way",
+  "id": 700264688,
+  "center": {
+    "lat": 41.1944824,
+    "lon": 69.2149715
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "name": "Детский сад № 121",
+    "name:ru": "Детский сад № 121"
+  }
+},
+{
+  "type": "way",
+  "id": 725746912,
+  "center": {
+    "lat": 41.2238300,
+    "lon": 69.2030561
+  },
+  "tags": {
+    "addr:city": "Toshkent",
+    "addr:country": "UZ",
+    "amenity": "school",
+    "barrier": "fence",
+    "name": "330-maktab",
+    "name:ru": "Школа №330",
+    "operator": "O‘zbekiston Respublikasi maktabgacha va maktab ta'limi vazirligi",
+    "ref": "330"
+  }
+},
+{
+  "type": "way",
+  "id": 890008492,
+  "center": {
+    "lat": 41.2228170,
+    "lon": 69.2036783
+  },
+  "tags": {
+    "addr:country": "UZ",
+    "amenity": "school",
+    "barrier": "fence",
+    "name": "329-maktab",
+    "name:ru": "Школа №329",
+    "operator": "O‘zbekiston Respublikasi maktabgacha va maktab ta'limi vazirligi",
+    "ref": "329"
+  }
+},
+{
+  "type": "way",
+  "id": 891209944,
+  "center": {
+    "lat": 41.2214654,
+    "lon": 69.2012903
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "barrier": "fence",
+    "name": "«Baxtli bolalik» 44-MTT",
+    "name:ru": "Детский сад №44 «Счастливое детство»"
+  }
+},
+{
+  "type": "way",
+  "id": 891209979,
+  "center": {
+    "lat": 41.2226345,
+    "lon": 69.2045118
+  },
+  "tags": {
+    "addr:housenumber": "13a",
+    "amenity": "clinic",
+    "building": "yes",
+    "building:levels": "2",
+    "healthcare": "clinic",
+    "name": "My Med"
+  }
+},
+{
+  "type": "way",
+  "id": 996855006,
+  "center": {
+    "lat": 41.2066768,
+    "lon": 69.2436187
+  },
+  "tags": {
+    "addr:country": "UZ",
+    "amenity": "school",
+    "landuse": "commercial",
+    "name": "Toshkent imtihon markazi",
+    "name:ru": "Центр тестирования водителей",
+    "operator": "O‘zbekiston Respublikasi maktabgacha va maktab ta'limi vazirligi"
+  }
+},
+{
+  "type": "way",
+  "id": 997330827,
+  "center": {
+    "lat": 41.2110885,
+    "lon": 69.1986656
+  },
+  "tags": {
+    "addr:country": "UZ",
+    "amenity": "school",
+    "name": "331-maktab",
+    "name:ru": "Школа №331",
+    "operator": "O‘zbekiston Respublikasi maktabgacha va maktab ta'limi vazirligi"
+  }
+},
+{
+  "type": "way",
+  "id": 1084068824,
+  "center": {
+    "lat": 41.2079657,
+    "lon": 69.1854017
+  },
+  "tags": {
+    "addr:country": "UZ",
+    "amenity": "school",
+    "name": "41-maktab",
+    "name:ru": "Школа №41",
+    "operator": "O‘zbekiston Respublikasi maktabgacha va maktab ta'limi vazirligi"
+  }
+},
+{
+  "type": "way",
+  "id": 1087794687,
+  "center": {
+    "lat": 41.1812783,
+    "lon": 69.2963060
+  },
+  "tags": {
+    "addr:country": "UZ",
+    "amenity": "school",
+    "name": "45-maktab",
+    "name:ru": "Школа №45",
+    "operator": "O‘zbekiston Respublikasi maktabgacha va maktab ta'limi vazirligi"
+  }
+},
+{
+  "type": "way",
+  "id": 1210854847,
+  "center": {
+    "lat": 41.2125684,
+    "lon": 69.1954448
+  },
+  "tags": {
+    "addr:country": "UZ",
+    "amenity": "school",
+    "name": "Школа №332",
+    "name:ru": "Школа №332"
+  }
+},
+{
+  "type": "way",
+  "id": 1210854848,
+  "center": {
+    "lat": 41.2129499,
+    "lon": 69.1994527
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "name": "49-bolalar bog'chasi",
+    "name:ru": "Детский сад №49"
+  }
+},
+{
+  "type": "way",
+  "id": 1210854849,
+  "center": {
+    "lat": 41.2149113,
+    "lon": 69.1972840
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "name": "-bolalar bog'chasi",
+    "name:ru": "Детский сад №"
+  }
+},
+{
+  "type": "way",
+  "id": 1212686630,
+  "center": {
+    "lat": 41.2236137,
+    "lon": 69.1833540
+  },
+  "tags": {
+    "addr:country": "UZ",
+    "amenity": "school",
+    "name": "Школа №303",
+    "name:ru": "Школа №303"
+  }
+},
+{
+  "type": "way",
+  "id": 1382050809,
+  "center": {
+    "lat": 41.1999261,
+    "lon": 69.2222228
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Школа №2",
+    "name:ru": "Школа №2",
+    "operator": "O‘zbekiston Respublikasi maktabgacha va maktab ta'limi vazirligi"
+  }
+},
+{
+  "type": "way",
+  "id": 1382050819,
+  "center": {
+    "lat": 41.1981345,
+    "lon": 69.2178720
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Школа №3",
+    "name:ru": "Школа №3"
+  }
+},
+{
+  "type": "way",
+  "id": 1390844688,
+  "center": {
+    "lat": 41.2103064,
+    "lon": 69.1933496
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "name": "48-bolalar bog'chasi",
+    "name:ru": "Детский сад №48"
+  }
+},
+{
+  "type": "way",
+  "id": 1390844689,
+  "center": {
+    "lat": 41.2101098,
+    "lon": 69.1972225
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "name": "123-bolalar bog'chasi",
+    "name:ru": "Детский сад №123"
+  }
+},
+{
+  "type": "way",
+  "id": 1391022801,
+  "center": {
+    "lat": 41.2187303,
+    "lon": 69.1889575
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "356-maktab",
+    "name:ru": "Школа №356"
+  }
+},
+{
+  "type": "way",
+  "id": 1391022802,
+  "center": {
+    "lat": 41.2180910,
+    "lon": 69.1884126
+  },
+  "tags": {
+    "amenity": "kindergarten"
+  }
+},
+{
+  "type": "way",
+  "id": 1391082975,
+  "center": {
+    "lat": 41.2257621,
+    "lon": 69.2021238
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "name": "50-bolalar bog'chasi",
+    "name:ru": "Детский сад №50"
+  }
+},
+{
+  "type": "relation",
+  "id": 9743449,
+  "center": {
+    "lat": 41.1906054,
+    "lon": 69.2108852
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Evrika",
+    "name:ru": "Эврика",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

@@ -1,0 +1,179 @@
+{
+ "corners": [
+  [
+   69.114896,
+   41.429106
+  ],
+  [
+   69.487343,
+   41.428131
+  ],
+  [
+   69.485328,
+   41.156826
+  ],
+  [
+   69.114421,
+   41.157792
+  ]
+ ],
+ "threshold": 0.25,
+ "pixel_m": 40.0,
+ "years": [
+  2017,
+  2025
+ ],
+ "extent": "city",
+ "districts": {
+  "toshkent_shahri/bektemir_tuman": {
+   "cells": 3060,
+   "cells_new": 149,
+   "ha_new": 121,
+   "share_cells_new": 0.0487,
+   "pop_new_share": 0.0071,
+   "pop_new": 610,
+   "far_new": 0.8624,
+   "far_old": 0.5119
+  },
+  "toshkent_shahri/chilonzor_tuman": {
+   "cells": 3187,
+   "cells_new": 22,
+   "ha_new": 18,
+   "share_cells_new": 0.0069,
+   "pop_new_share": 0.0024,
+   "pop_new": 631,
+   "far_new": 0.6713,
+   "far_old": 0.1523
+  },
+  "toshkent_shahri/mirobod_tuman": {
+   "cells": 1994,
+   "cells_new": 30,
+   "ha_new": 24,
+   "share_cells_new": 0.015,
+   "pop_new_share": 0.0101,
+   "pop_new": 1795,
+   "far_new": 0.1697,
+   "far_old": 0.0506
+  },
+  "toshkent_shahri/mirzo_ulugbek_tuman": {
+   "cells": 4200,
+   "cells_new": 28,
+   "ha_new": 23,
+   "share_cells_new": 0.0067,
+   "pop_new_share": 0.0022,
+   "pop_new": 690,
+   "far_new": 0.3829,
+   "far_old": 0.1028
+  },
+  "toshkent_shahri/olmazor_tuman": {
+   "cells": 3758,
+   "cells_new": 23,
+   "ha_new": 19,
+   "share_cells_new": 0.0061,
+   "pop_new_share": 0.004,
+   "pop_new": 1863,
+   "far_new": 0.3934,
+   "far_old": 0.1264
+  },
+  "toshkent_shahri/sirgali_tuman": {
+   "cells": 5036,
+   "cells_new": 294,
+   "ha_new": 238,
+   "share_cells_new": 0.0584,
+   "pop_new_share": 0.0186,
+   "pop_new": 4420,
+   "far_new": 0.2692,
+   "far_old": 0.333
+  },
+  "toshkent_shahri/shayxontohur_tuman": {
+   "cells": 3061,
+   "cells_new": 28,
+   "ha_new": 23,
+   "share_cells_new": 0.0091,
+   "pop_new_share": 0.0045,
+   "pop_new": 1824,
+   "far_new": 0.4391,
+   "far_old": 0.0711
+  },
+  "toshkent_shahri/uchtepa_tuman": {
+   "cells": 3298,
+   "cells_new": 11,
+   "ha_new": 9,
+   "share_cells_new": 0.0033,
+   "pop_new_share": 0.0042,
+   "pop_new": 1165,
+   "far_new": 0.3411,
+   "far_old": 0.074
+  },
+  "toshkent_shahri/yakkasaroy_tuman": {
+   "cells": 1611,
+   "cells_new": 20,
+   "ha_new": 16,
+   "share_cells_new": 0.0124,
+   "pop_new_share": 0.0127,
+   "pop_new": 1882,
+   "far_new": 0.0142,
+   "far_old": 0.0751
+  },
+  "toshkent_shahri/yangihayot_tuman": {
+   "cells": 3475,
+   "cells_new": 706,
+   "ha_new": 572,
+   "share_cells_new": 0.2032,
+   "pop_new_share": 0.0545,
+   "pop_new": 9571,
+   "far_new": 0.1446,
+   "far_old": 0.3575
+  },
+  "toshkent_shahri/yashnobod_tuman": {
+   "cells": 7611,
+   "cells_new": 546,
+   "ha_new": 442,
+   "share_cells_new": 0.0717,
+   "pop_new_share": 0.0219,
+   "pop_new": 6888,
+   "far_new": 0.4695,
+   "far_old": 0.2733
+  },
+  "toshkent_shahri/yunusobod_tuman": {
+   "cells": 4812,
+   "cells_new": 41,
+   "ha_new": 33,
+   "share_cells_new": 0.0085,
+   "pop_new_share": 0.0036,
+   "pop_new": 1267,
+   "far_new": 0.2604,
+   "far_old": 0.148
+  }
+ },
+ "city": {
+  "cells": 45103,
+  "cells_new": 1898,
+  "ha_new": 1537,
+  "share_cells_new": 0.0421,
+  "pop_new_share": 0.0101,
+  "pop_new": 32606,
+  "far_new": 0.2846,
+  "far_old": 0.154
+ },
+ "south_20m": {
+  "stats": {
+   "yangihayot": {
+    "district_ha": 4221,
+    "built_ha": 2487,
+    "changed_ha": 1218,
+    "changed_built_ha": 619,
+    "share_of_built_pct": 24.9
+   },
+   "sergeli": {
+    "district_ha": 5148,
+    "built_ha": 3802,
+    "changed_ha": 431,
+    "changed_built_ha": 357,
+    "share_of_built_pct": 9.4
+   }
+  },
+  "pixel_m": 20.0
+ },
+ "source": "AlphaEarth Foundations Satellite Embedding V1, 2017 vs 2025 (Google, Google DeepMind; CC BY 4.0), via Source Cooperative tge-labs/aef; buildings © OpenStreetMap contributors"
+}

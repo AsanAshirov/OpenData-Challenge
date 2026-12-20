@@ -1,0 +1,194 @@
+shapeName,soato,siat_name_en,geo_id,score,dup_count
+Termez,1722220,Termiz district,surxondaryo_viloyati/termiz_tuman,0.83,1
+Nurata,1712238,Nurota district,navoiy_viloyati/nurota_tuman,1.0,1
+Navoi city,1712401,Navoi city,navoiy_viloyati/navoiy_shahar,1.0,1
+Jondor,1706246,Jondor  district,buxoro_viloyati/jondor_tuman,1.0,1
+Bukhara,1706207,Bukhara district,buxoro_viloyati/buxoro_tuman,1.0,1
+Alat,1706204,Alat district,buxoro_viloyati/olot_tuman,1.0,1
+Karakul,1706230,Karakul district,buxoro_viloyati/qorakol_tuman,1.0,1
+Kasbi,1710237,Kasbi district,qashqadaryo_viloyati/kasbi_tuman,1.0,1
+Mirishkar,1710233,Mirishkor district,qashqadaryo_viloyati/mirishkor_tuman,1.0,1
+Nishan,1710235,Nishon district,qashqadaryo_viloyati/nishon_tuman,1.0,1
+Mubarek,1710234,Mubarek district,qashqadaryo_viloyati/muborak_tuman,1.0,1
+Karaulbazar,1706232,Qorovulbozor district,buxoro_viloyati/qorovulbozor_tuman,0.87,1
+Nurabad,1718235,Nurabad district,samarqand_viloyati/nurobod_tuman,1.0,1
+Shafirkan,1706258,Shafirkan district,buxoro_viloyati/shofirkon_tuman,1.0,1
+Rаmitan,1706242,Romitan district,buxoro_viloyati/romitan_tuman,1.0,1
+Peshku,1706240,Peshkun district,buxoro_viloyati/peshku_tuman,0.92,1
+Kagan,1706219,Kagan district,buxoro_viloyati/kogon_tuman,1.0,1
+Kiziltepa,1712216,Kyzyltepa district,navoiy_viloyati/qiziltepa_tuman,1.0,1
+Kagan city,1706403,Kagan city,buxoro_viloyati/kogon_shahar,1.0,1
+Bukhara city,1706401,Bukhara city,buxoro_viloyati/buxoro_shahar,1.0,1
+Pakhtachi,1718230,Pakhtachi district,samarqand_viloyati/paxtachi_tuman,1.0,1
+Gijduvan,1706215,Gijduvan district,buxoro_viloyati/gijduvon_tuman,1.0,1
+Vabkent,1706212,Vobkent district,buxoro_viloyati/vobkent_tuman,1.0,1
+Karmana,1712234,Karmana district,navoiy_viloyati/karmana_tuman,1.0,1
+Navbakhor,1712230,Navbahor district,navoiy_viloyati/navbahor_tuman,0.88,1
+Kitab,1710232,Kitab district,qashqadaryo_viloyati/kitob_tuman,1.0,1
+Kamashi,1710220,Kamashi district,qashqadaryo_viloyati/qamashi_tuman,1.0,1
+Karshi,1710224,Karshi district,qashqadaryo_viloyati/qarshi_tuman,1.0,1
+Guzar,1710207,Gissar district,qashqadaryo_viloyati/guzor_tuman,1.0,1
+Dehkanabad,1710212,Dehkanabad district,qashqadaryo_viloyati/dehqonobod_tuman,1.0,1
+Kasan,1710229,Kasan district,qashqadaryo_viloyati/koson_tuman,1.0,1
+Karshi city,1710401,Karshi city,qashqadaryo_viloyati/qarshi_shahar,1.0,1
+Chirakchi,1710242,Chirakchi district,qashqadaryo_viloyati/chiroqchi_tuman,1.0,1
+Baysun,1722204,Baysun district,surxondaryo_viloyati/boysun_tuman,1.0,1
+Muzrabad,1722207,Muzrabad district,surxondaryo_viloyati/muzrabot_tuman,1.0,1
+Sherabad,1722223,Sherabad district,surxondaryo_viloyati/sherobod_tuman,1.0,1
+Angor,1722202,Angor district,surxondaryo_viloyati/angor_tuman,1.0,1
+Yakkabag,1710250,Yakkabag district,qashqadaryo_viloyati/yakkabog_tuman,1.0,1
+Pastdargom,1718227,Pastdargom district,samarqand_viloyati/pastdargom_tuman,1.0,1
+Ishtikhan,1718212,Ishtykhan district,samarqand_viloyati/ishtixon_tuman,1.0,1
+Narpay,1718218,Narpai district,samarqand_viloyati/narpay_tuman,1.0,1
+Kattakurgan,1718215,Kattakurgan district,samarqand_viloyati/kattaqorgon_tuman,1.0,1
+Khatirchi,1712251,Khatyrchi district,navoiy_viloyati/xatirchi_tuman,1.0,1
+Kattakurgan city,1718406,Kattaqo'rg'on city,samarqand_viloyati/kattaqorgon_shahar,0.91,1
+Koshrabad,1718216,Koshrabad district,samarqand_viloyati/qoshrabot_tuman,1.0,1
+Samarkand city,1718401,Samarkand city,samarqand_viloyati/samarqand_shahar,1.0,1
+Urgut,1718236,Urgut district,samarqand_viloyati/urgut_tuman,1.0,1
+Samarkand,1718233,Samarkand district,samarqand_viloyati/samarqand_tuman,1.0,1
+Taylak,1718238,Tailak district,samarqand_viloyati/toyloq_tuman,1.0,1
+Dzhambay,1718209,Jomboy district,samarqand_viloyati/jomboy_tuman,1.0,1
+Payarik,1718224,Payaryk district,samarqand_viloyati/payariq_tuman,1.0,1
+Akdarya,1718203,Akdarya district,samarqand_viloyati/oqdaryo_tuman,1.0,1
+Farish,1708235,Farish district,jizzax_viloyati/forish_tuman,1.0,1
+Gallyaaral,1708209,Gallaaral district,jizzax_viloyati/gallaorol_tuman,0.94,1
+Khiva,1733226,Khiva district,xorazm_viloyati/xiva_tuman,1.0,1
+Karauzyak,1735211,Karauzak district,qoraqalpogiston_respublikasi/qoraozak_tuman,0.94,1
+Kungrad,1735215,Kungrad district,qoraqalpogiston_respublikasi/qongirot_tuman,1.0,1
+Shavat,1733230,Shavat district,xorazm_viloyati/shovot_tuman,1.0,1
+Koshkupir,1733212,Kushkupyr district,xorazm_viloyati/qoshkopir_tuman,1.0,1
+Amudarya,1735204,Amudarya district,qoraqalpogiston_respublikasi/amudaryo_tuman,1.0,1
+Gurlen,1733208,Gurlan district,xorazm_viloyati/gurlan_tuman,0.83,1
+Chimbay,1735240,Chimbay district,qoraqalpogiston_respublikasi/chimboy_tuman,1.0,1
+Kanlikul,1735218,Kanlykul district,qoraqalpogiston_respublikasi/qonlikol_tuman,1.0,1
+Shumanay,1735243,Shumanai district,qoraqalpogiston_respublikasi/shumanay_tuman,1.0,1
+Khojeyli,1735236,Khojeyli district,qoraqalpogiston_respublikasi/xojayli_tuman,1.0,1
+Kegeyli,1735212,Kegeyli district,qoraqalpogiston_respublikasi/kegeyli_tuman,1.0,1
+Muynak,1735222,Muynak district,qoraqalpogiston_respublikasi/moynoq_tuman,1.0,1
+Nukus,1735225,Nukus district,qoraqalpogiston_respublikasi/nukus_tuman,1.0,1
+Takhtakupir,1735230,Takhtakupyr district,qoraqalpogiston_respublikasi/taxtakopir_tuman,1.0,1
+Nukus city,1735401,Nukus city,qoraqalpogiston_respublikasi/nukus_shahar,1.0,1
+Turtkul,1735233,Turtkul district,qoraqalpogiston_respublikasi/tortkol_tuman,1.0,1
+Uchkuduk,1712248,Uchkuduk district,navoiy_viloyati/uchquduq_tuman,1.0,1
+Khazarasp,1733220,Khazarasp district,xorazm_viloyati/hazorasp_tuman,1.0,1
+Kanimekh,1712211,Kanimekh district,navoiy_viloyati/konimex_tuman,1.0,1
+Tamdi,1712244,Tomdy district,navoiy_viloyati/tomdi_tuman,1.0,1
+Ellikkala,1735250,Ellikkala district,qoraqalpogiston_respublikasi/ellikqala_tuman,1.0,1
+Khanka,1733223,Khanka district,xorazm_viloyati/xonqa_tuman,1.0,1
+Yangiarik,1733233,Yangiaryk district,xorazm_viloyati/yangiariq_tuman,1.0,1
+Bagat,1733204,Bagat district,xorazm_viloyati/bogot_tuman,1.0,1
+Urgench,1733217,Urgench district,xorazm_viloyati/urganch_tuman,1.0,1
+Beruniy,1735207,Beruniy  district,qoraqalpogiston_respublikasi/beruniy_tuman,1.0,1
+Yangibazar,1733236,Yangibazar district,xorazm_viloyati/yangibozor_tuman,1.0,1
+Urgench city,1733401,Urgench city,xorazm_viloyati/urganch_shahar,1.0,1
+Zarafshan city,1712408,Zarafshan city,navoiy_viloyati/zarafshon_shahar,1.0,1
+Bagdad,1730209,Baghdad district,fargona_viloyati/bogdod_tuman,0.92,1
+Yangiabad,1708237,Yangiabad district,jizzax_viloyati/yangiobod_tuman,1.0,1
+Sariasiya,1722217,Sariosia district,surxondaryo_viloyati/sariosiyo_tuman,0.94,1
+Dzharkurgan,1722212,Jarkurgan district,surxondaryo_viloyati/jarqorgon_tuman,1.0,1
+Termez city,1722401,Termiz  city,surxondaryo_viloyati/termiz_shahar,0.83,1
+Kizirik,1722215,Kizirik district,surxondaryo_viloyati/qiziriq_tuman,1.0,1
+Shurchi,1722226,Shurchi district,surxondaryo_viloyati/shorchi_tuman,1.0,1
+Kumkurgan,1722214,Kumkurgan district,surxondaryo_viloyati/qumqorgon_tuman,1.0,1
+Uzun,1722221,Uzun district,surxondaryo_viloyati/uzun_tuman,1.0,1
+Altinsay,1722201,Altynsay district,surxondaryo_viloyati/oltinsoy_tuman,1.0,1
+Denau,1722210,Denau district,surxondaryo_viloyati/denov_tuman,1.0,1
+Dzhizak city,1708401,Jizzakh city,jizzax_viloyati/jizzax_shahar,0.73,1
+Bakhmal,1708204,Bakhmal district,jizzax_viloyati/baxmal_tuman,1.0,1
+Bulungur,1718206,Bulungur district,samarqand_viloyati/bulungur_tuman,1.0,1
+Sharof Rashidov,1708212,Sharof Rashidov  district,jizzax_viloyati/sharof_rashidov_tuman,1.0,1
+Zafarabad,1708225,Zafarabad district,jizzax_viloyati/zafarobod_tuman,1.0,1
+Zarbdar,1708220,Zarbdar district,jizzax_viloyati/zarbdor_tuman,1.0,1
+Zaаmin,1708218,Zomin district,jizzax_viloyati/zomin_tuman,1.0,1
+Sardoba,1724226,Sardoba district,sirdaryo_viloyati/sardoba_tuman,1.0,1
+Paxtakor,1708228,Pakhtakor district,jizzax_viloyati/paxtakor_tuman,1.0,1
+Dustlik,1708215,Dustlik district,jizzax_viloyati/dostlik_tuman,1.0,1
+Khavas,1724235,Khovos district,sirdaryo_viloyati/xovos_tuman,1.0,1
+Mirzaabad,1724228,Mirzaabad district,sirdaryo_viloyati/mirzaobod_tuman,1.0,1
+Bekabad,1727220,Bekabad district,toshkent_viloyati/bekobod_tuman,1.0,1
+Uzbekistan,1730230,Uzbekistan district,fargona_viloyati/ozbekiston_tuman,1.0,1
+Besharik,1730215,Besharik district,fargona_viloyati/beshariq_tuman,1.0,1
+Sokh,1730226,Sokh district,fargona_viloyati/sox_tuman,1.0,1
+Fergana,1730233,Fergana district,fargona_viloyati/fargona_tuman,1.0,1
+Bekabad city,1727413,Bekabad city,toshkent_viloyati/bekobod_shahar,1.0,1
+Bayaut,1724212,Bayaut district,sirdaryo_viloyati/boyovut_tuman,1.0,1
+Shirin city,1724410,Shirin city,sirdaryo_viloyati/shirin_shahar,1.0,1
+Yangiyer city,1724413,Yangier city,sirdaryo_viloyati/yangiyer_shahar,0.93,1
+Rishtan,1730224,Rishtan district,fargona_viloyati/rishton_tuman,1.0,1
+Altiarik,1730203,Altyaryk district,fargona_viloyati/oltiariq_tuman,1.0,1
+Uchkuprik,1730221,Uchkuprik district,fargona_viloyati/uchkoprik_tuman,1.0,1
+Kuvasay city,1730408,Kuvasay city,fargona_viloyati/quvasoy_shahar,1.0,1
+Fergana city,1730401,Fergana city,fargona_viloyati/fargona_shahar,1.0,1
+Pap,1714219,Pop district,namangan_viloyati/pop_tuman,1.0,1
+Urtachirchik,1727253,Urtachirchik district,toshkent_viloyati/ortachirchiq_tuman,1.0,1
+Gulistan city,1724401,Gulistan city,sirdaryo_viloyati/guliston_shahar,1.0,1
+Mirzachul,1708223,Mirzachul district,jizzax_viloyati/mirzachol_tuman,1.0,1
+Arnasay,1708201,Arnasay district,jizzax_viloyati/arnasoy_tuman,1.0,1
+Gulistan,1724220,Gulistan district,sirdaryo_viloyati/guliston_tuman,1.0,1
+Akaltin,1724206,Akaltyn  district,sirdaryo_viloyati/oqoltin_tuman,1.0,1
+Kuyichirchik,1727233,Kuyichirchik district,toshkent_viloyati/quyichirchiq_tuman,1.0,1
+Akhangaran,1727212,Akhangaran district,toshkent_viloyati/ohangaron_tuman,1.0,1
+Buka,1727228,Buka district,toshkent_viloyati/boka_tuman,1.0,1
+Pskent,1727250,Piskent district,toshkent_viloyati/piskent_tuman,0.92,1
+Almalik city,1727404,Almalyk city,toshkent_viloyati/olmaliq_shahar,1.0,1
+Akhangaran city,1727415,Akhangaran city,toshkent_viloyati/ohangaron_shahar,1.0,1
+Bektemir,1726264,Bektemir district,toshkent_shahri/bektemir_tuman,1.0,1
+Sergeli,1726283,Sergeli district,toshkent_shahri/sirgali_tuman,1.0,1
+Yangiyul,1727259,Yangiyul district,toshkent_viloyati/yangiyol_tuman,1.0,1
+Yangiyul city,1727424,Yangiyul city,toshkent_viloyati/yangiyol_shahar,1.0,1
+Zangiata,1727237,Zangiata district,toshkent_viloyati/zangiota_tuman,1.0,1
+Chilanzar,1726294,Chilanzar district,toshkent_shahri/chilonzor_tuman,1.0,1
+Uchtepa,1726262,Uchtepa district,toshkent_shahri/uchtepa_tuman,1.0,1
+Tashkent,1727265,Tashkent district,toshkent_viloyati/toshkent_tuman,1.0,1
+Yakkasaray,1726287,Yakkasaray district,toshkent_shahri/yakkasaroy_tuman,1.0,1
+Almazar,1726280,Almazar district,toshkent_shahri/olmazor_tuman,1.0,1
+Shaykhantokhur,1726277,Shaykhantakhur district,toshkent_shahri/shayxontohur_tuman,1.0,1
+Yunusabad,1726266,Yunusabad district,toshkent_shahri/yunusobod_tuman,1.0,1
+Yukarichirchik,1727239,Yukorichirchik district,toshkent_viloyati/yuqorichirchiq_tuman,1.0,1
+Parkent,1727249,Parkent district,toshkent_viloyati/parkent_tuman,1.0,1
+Angren city,1727407,Angren city,toshkent_viloyati/angren_shahar,1.0,1
+Kibray,1727248,Kibray district,toshkent_viloyati/qibray_tuman,1.0,1
+Yashnobod,1726290,Yashnabad district,toshkent_shahri/yashnobod_tuman,1.0,1
+Mirabad,1726273,Mirabad district,toshkent_shahri/mirobod_tuman,1.0,1
+Mirzo Ulugbek,1726269,Mirzo Ulugbek district,toshkent_shahri/mirzo_ulugbek_tuman,1.0,1
+Bostanlik,1727224,Bostanlyk district,toshkent_viloyati/bostonliq_tuman,1.0,1
+Chirchik city,1727419,Chirchik city,toshkent_viloyati/chirchiq_shahar,1.0,1
+Andijan,1703203,Andijan district,andijon_viloyati/andijon_tuman,1.0,1
+Ulugnar,1703217,Ulugnor district,andijon_viloyati/ulugnor_tuman,1.0,1
+Kokand city,1730405,Kokand city,fargona_viloyati/qoqon_shahar,1.0,1
+Furkat,1730238,Furkat district,fargona_viloyati/furqat_tuman,1.0,1
+Kushtepa,1730206,Kushtepa district,fargona_viloyati/qoshtepa_tuman,1.0,1
+Buvayda,1730212,Buvayda district,fargona_viloyati/buvayda_tuman,1.0,1
+Dangara,1730236,Dangara district,fargona_viloyati/dangara_tuman,1.0,1
+Yazyavan,1730242,Yazyavan district,fargona_viloyati/yozyovon_tuman,1.0,1
+Mingbulak,1714204,Mingbulak district,namangan_viloyati/mingbuloq_tuman,1.0,1
+Khadjaabad,1703236,Khojaabad district,andijon_viloyati/xojaobod_tuman,1.0,1
+Kuva,1730218,Kuva district,fargona_viloyati/quva_tuman,1.0,1
+Tashlak,1730227,Tashlak district,fargona_viloyati/toshloq_tuman,1.0,1
+Margilan city,1730412,Margilan city,fargona_viloyati/margilon_shahar,1.0,1
+Markhamat,1703227,Markhamat district,andijon_viloyati/marhamat_tuman,1.0,1
+Asaka,1703224,Asaka district,andijon_viloyati/asaka_tuman,1.0,1
+Shakhrixan,1703230,Shakhrikhan district,andijon_viloyati/shahrixon_tuman,1.0,1
+Boz,1703209,Bustan district,andijon_viloyati/boston_tuman,1.0,1
+Djalalkuduk,1703211,Jalаquduk district,andijon_viloyati/jalaquduq_tuman,0.84,1
+Bulakbashi,1703210,Bulakbashi district,andijon_viloyati/buloqboshi_tuman,1.0,1
+Kurgantepa,1703220,Kurgantepa district,andijon_viloyati/qorgontepa_tuman,1.0,1
+Narin,1714216,Naryn district,namangan_viloyati/norin_tuman,1.0,1
+Chust,1714237,Chust district,namangan_viloyati/chust_tuman,1.0,1
+Namangan,1714212,Namangan district,namangan_viloyati/namangan_tuman,1.0,1
+Turakurgan,1714224,Turakurgan district,namangan_viloyati/toraqorgon_tuman,1.0,1
+Balikchi,1703206,Balykchi district,andijon_viloyati/baliqchi_tuman,1.0,1
+Yangikurgan,1714242,Yangikurgan district,namangan_viloyati/yangiqorgon_tuman,1.0,1
+Kasansay,1714207,Kasansay district,namangan_viloyati/kosonsoy_tuman,1.0,1
+Namangan city,1714401,Namangan city,namangan_viloyati/namangan_shahar,1.0,1
+Uychi,1714229,Uychi district,namangan_viloyati/uychi_tuman,1.0,1
+Chartak,1714236,Chartak district,namangan_viloyati/chortoq_tuman,1.0,1
+Khanabad city,1703408,Khanabadcity,andijon_viloyati/xonobod_shahar,1.0,1
+Altinkul,1703202,Altynkul  district,andijon_viloyati/oltinkol_tuman,1.0,1
+Andijan city,1703401,Andijan city,andijon_viloyati/andijon_shahar,1.0,1
+Uchkurgan,1714234,Uchkurgan district,namangan_viloyati/uchqorgon_tuman,1.0,1
+Izboskan,1703214,Izbaskan district,andijon_viloyati/izboskan_tuman,1.0,1
+Paxtaabad,1703232,Pakhtaabad district,andijon_viloyati/paxtaobod_tuman,1.0,1
+Khiva city,1733406,Khiva city,xorazm_viloyati/xiva_shahar,1.0,1
+Nurafshon city,1727401,Nurafshan city,toshkent_viloyati/nurafshon_shahar,1.0,1

@@ -1,0 +1,306 @@
+{
+ "threshold": 0.25,
+ "built_share": 0.03,
+ "pixel_m": 20.0,
+ "series_pixel_m": 40.0,
+ "years": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "min_cells": 100,
+ "city": {
+  "built_cells": 42062,
+  "cells_new": 2104,
+  "ha_new": 1704,
+  "share_new": 0.05,
+  "far_new": 0.5155,
+  "far_old": 0.2621,
+  "pop_model": 35761,
+  "pop_sat": 67322,
+  "by_year": {
+   "2018": 189,
+   "2019": 415,
+   "2020": 289,
+   "2021": 399,
+   "2022": 227,
+   "2023": 116,
+   "2024": 49,
+   "2025": 22
+  },
+  "per_cell_model": [
+   17.0,
+   73.4
+  ]
+ },
+ "districts": {
+  "toshkent_shahri/bektemir_tuman": {
+   "built_cells": 2517,
+   "cells_new": 130,
+   "ha_new": 105,
+   "share_new": 0.0516,
+   "far_new": null,
+   "far_old": 0.6052,
+   "pop_model": 501,
+   "pop_sat": 2139,
+   "by_year": {
+    "2018": 32,
+    "2019": 9,
+    "2020": 26,
+    "2021": 15,
+    "2022": 11,
+    "2023": 2,
+    "2024": 12,
+    "2025": 0
+   }
+  },
+  "toshkent_shahri/chilonzor_tuman": {
+   "built_cells": 3195,
+   "cells_new": 56,
+   "ha_new": 45,
+   "share_new": 0.0175,
+   "far_new": null,
+   "far_old": 0.2778,
+   "pop_model": 1503,
+   "pop_sat": 1894,
+   "by_year": {
+    "2018": 7,
+    "2019": 15,
+    "2020": 6,
+    "2021": 7,
+    "2022": 6,
+    "2023": 2,
+    "2024": 2,
+    "2025": 0
+   }
+  },
+  "toshkent_shahri/mirobod_tuman": {
+   "built_cells": 1970,
+   "cells_new": 39,
+   "ha_new": 32,
+   "share_new": 0.0198,
+   "far_new": null,
+   "far_old": 0.0943,
+   "pop_model": 1843,
+   "pop_sat": 1645,
+   "by_year": {
+    "2018": 0,
+    "2019": 2,
+    "2020": 2,
+    "2021": 10,
+    "2022": 11,
+    "2023": 6,
+    "2024": 1,
+    "2025": 0
+   }
+  },
+  "toshkent_shahri/mirzo_ulugbek_tuman": {
+   "built_cells": 3869,
+   "cells_new": 42,
+   "ha_new": 34,
+   "share_new": 0.0109,
+   "far_new": null,
+   "far_old": 0.148,
+   "pop_model": 1572,
+   "pop_sat": 1805,
+   "by_year": {
+    "2018": 4,
+    "2019": 9,
+    "2020": 11,
+    "2021": 6,
+    "2022": 2,
+    "2023": 1,
+    "2024": 1,
+    "2025": 1
+   }
+  },
+  "toshkent_shahri/olmazor_tuman": {
+   "built_cells": 3825,
+   "cells_new": 36,
+   "ha_new": 29,
+   "share_new": 0.0094,
+   "far_new": null,
+   "far_old": 0.2053,
+   "pop_model": 2388,
+   "pop_sat": 2282,
+   "by_year": {
+    "2018": 2,
+    "2019": 6,
+    "2020": 7,
+    "2021": 6,
+    "2022": 6,
+    "2023": 2,
+    "2024": 0,
+    "2025": 0
+   }
+  },
+  "toshkent_shahri/sirgali_tuman": {
+   "built_cells": 4742,
+   "cells_new": 358,
+   "ha_new": 290,
+   "share_new": 0.0755,
+   "far_new": 0.4665,
+   "far_old": 0.4516,
+   "pop_model": 4088,
+   "pop_sat": 11236,
+   "by_year": {
+    "2018": 6,
+    "2019": 68,
+    "2020": 62,
+    "2021": 94,
+    "2022": 35,
+    "2023": 15,
+    "2024": 6,
+    "2025": 2
+   }
+  },
+  "toshkent_shahri/shayxontohur_tuman": {
+   "built_cells": 3102,
+   "cells_new": 72,
+   "ha_new": 58,
+   "share_new": 0.0232,
+   "far_new": null,
+   "far_old": 0.0997,
+   "pop_model": 1611,
+   "pop_sat": 2870,
+   "by_year": {
+    "2018": 14,
+    "2019": 21,
+    "2020": 5,
+    "2021": 11,
+    "2022": 6,
+    "2023": 0,
+    "2024": 1,
+    "2025": 1
+   }
+  },
+  "toshkent_shahri/uchtepa_tuman": {
+   "built_cells": 3276,
+   "cells_new": 21,
+   "ha_new": 17,
+   "share_new": 0.0064,
+   "far_new": null,
+   "far_old": 0.0872,
+   "pop_model": 1858,
+   "pop_sat": 1253,
+   "by_year": {
+    "2018": 0,
+    "2019": 1,
+    "2020": 2,
+    "2021": 4,
+    "2022": 4,
+    "2023": 0,
+    "2024": 5,
+    "2025": 1
+   }
+  },
+  "toshkent_shahri/yakkasaroy_tuman": {
+   "built_cells": 1610,
+   "cells_new": 24,
+   "ha_new": 19,
+   "share_new": 0.0149,
+   "far_new": null,
+   "far_old": 0.1337,
+   "pop_model": 2010,
+   "pop_sat": 1288,
+   "by_year": {
+    "2018": 0,
+    "2019": 0,
+    "2020": 7,
+    "2021": 8,
+    "2022": 0,
+    "2023": 3,
+    "2024": 1,
+    "2025": 0
+   }
+  },
+  "toshkent_shahri/yangihayot_tuman": {
+   "built_cells": 3064,
+   "cells_new": 781,
+   "ha_new": 633,
+   "share_new": 0.2549,
+   "far_new": 0.5327,
+   "far_old": 0.4976,
+   "pop_model": 10358,
+   "pop_sat": 24089,
+   "by_year": {
+    "2018": 80,
+    "2019": 195,
+    "2020": 79,
+    "2021": 135,
+    "2022": 76,
+    "2023": 51,
+    "2024": 6,
+    "2025": 9
+   }
+  },
+  "toshkent_shahri/yashnobod_tuman": {
+   "built_cells": 6430,
+   "cells_new": 490,
+   "ha_new": 397,
+   "share_new": 0.0762,
+   "far_new": 0.6626,
+   "far_old": 0.3889,
+   "pop_model": 6418,
+   "pop_sat": 13835,
+   "by_year": {
+    "2018": 43,
+    "2019": 84,
+    "2020": 69,
+    "2021": 92,
+    "2022": 62,
+    "2023": 29,
+    "2024": 11,
+    "2025": 8
+   }
+  },
+  "toshkent_shahri/yunusobod_tuman": {
+   "built_cells": 4462,
+   "cells_new": 55,
+   "ha_new": 45,
+   "share_new": 0.0123,
+   "far_new": null,
+   "far_old": 0.1895,
+   "pop_model": 1610,
+   "pop_sat": 2985,
+   "by_year": {
+    "2018": 1,
+    "2019": 5,
+    "2020": 11,
+    "2021": 11,
+    "2022": 10,
+    "2023": 4,
+    "2024": 2,
+    "2025": 0
+   }
+  }
+ },
+ "census": {
+  "spearman": 0.48,
+  "p": 0.118,
+  "top4_same": true,
+  "top4": [
+   "toshkent_shahri/yangihayot_tuman",
+   "toshkent_shahri/yashnobod_tuman",
+   "toshkent_shahri/sirgali_tuman",
+   "toshkent_shahri/bektemir_tuman"
+  ],
+  "window": "2021–2026"
+ },
+ "model": {
+  "train_cells": 34799,
+  "r2": 0.473,
+  "mae": 24.1,
+  "mean": 78.0,
+  "sum_ratio": 0.937,
+  "blocks_m": 1500,
+  "folds": 5
+ },
+ "source": "AlphaEarth Foundations Satellite Embedding V1 (annual, 2017-2025), Google and Google DeepMind, CC BY 4.0, via Source Cooperative tge-labs/aef"
+}
