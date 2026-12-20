@@ -29,6 +29,9 @@ ShaharPulse turns the 2026 census of Uzbekistan and open registers into answers 
 - 1,704 ha of built-up land in Tashkent changed after 2017 according to AlphaEarth satellite embeddings; Yangihayot alone accounts for 633 ha.
 - In Yangihayot, 6,443 flats were commissioned in 2021–2025, while the official statistics record no new school seats there.
 
+- **New school**: put a school anywhere on the map; its 15-minute zone spreads along the streets as a wave, the houses it brings within reach change colour, and the panel counts the residents and children who gain a school nearby.
+- **Analytics**: one screen for the whole city or one district: key figures, a 3D chart of the 12 districts with a 2010–2035 slider (forecast marked as such), walking access matrix, school load now and in 2030, age pyramid, gas and heating, doctors and beds, network outages, OpenStreetMap infrastructure (power lines, substations, parking, stops), new built-up land by year. Users can upload their own GeoJSON or CSV and see it on the map.
+
 Run it with `python serve.py 8765` from this folder (Python 3 only, no build step, no keys) and open http://localhost:8765/. The interface has an English mode (EN, top right).
 
 ## Как это выглядит
@@ -36,6 +39,8 @@ Run it with `python serve.py 8765` from this folder (Python 3 only, no build ste
 | Район: все здания в 3D | «3D-слои»: шесть листов одного квадрата |
 |---|---|
 | ![Юнусабадский район](docs/district.jpg) | ![Шесть слоёв квадрата 1 км](docs/layers.jpg) |
+| **«Новая школа»: 15-минутная зона расходится по улицам** | **«Аналитика»: весь город на одном экране** |
+| ![Новая школа](docs/new_school.jpg) | ![Аналитика Ташкента](docs/analytics.jpg) |
 
 ## О проекте
 
@@ -85,6 +90,12 @@ ShaharPulse — атлас 208 районов и городов Узбекист
    - *Среда*: летняя температура поверхности к медиане города.
 2. **Место** — весь город, район (нажать на карте или в списке) или любая обведённая область.
 3. **Ответ** — панель справа: одно крупное число, одна строка слов, до четырёх плиток, полоски «в 15 минутах пешком» с отметкой города, список районов, «Как посчитано», печать в PDF.
+
+**Галочки в легенде**: школы, сады, клиники, парки. Можно отметить несколько видов сразу: карта и отчёт показывают, у какой доли жителей рядом всё отмеченное (например, школа и сад в 15 минутах — у 71,2% жителей).
+
+**Новая школа** (кнопка над картой). Нажать на любое место: от точки по улицам расходится волна 15-минутной зоны (рисуется видеокартой одним буфером), дома, которым школа станет ближе, светлеют. В панели: сколько жителей и детей 7–17 лет окажутся в 15 минутах, как изменится доля района и города. Оценка не учитывает вместимость школы.
+
+**Аналитика** (третья вкладка, ссылка `#m=dash`; отдельная страница `dash.html`). Весь город или один район одним переключателем: шесть ключевых цифр; районы в объёме на canvas с ползунком 2010–2035 и кнопкой «Пуск»; показатель по районам; жители с прогнозом до 2035 года (средний темп последних лет после смены границ, коридор — самый низкий и самый высокий годовой темп); рождения, смерти, миграция; матрица «кому идти дольше 15 минут»; загрузка школ сейчас и к 2030 году; смены; сдача квартир и мест в школах; возрастная пирамида; газ и отопление; врачи и койки; аварии сетей; ЛЭП, подстанции, парковки, остановки, аптеки по OpenStreetMap; новая застройка по годам. «Загрузить данные»: свой GeoJSON или CSV (столбцы lat и lon) — сводка по районам, жители в 500 м, кнопка «Показать на карте города». Файл читается в браузере и никуда не отправляется; его же можно загрузить на карте через «Ещё» или перетащить на карту.
 
 **Анализ области** (главная кнопка над картой). Точки по контуру, двойной щелчок — и по участку собирается отчёт: площадь, жители и дети, школы, сады и клиники внутри, детей на школу, доля жителей в 15 минутах от каждой услуги, изменившаяся после 2017 года застройка по годам, жара и кроны, что хуже и что лучше, чем по городу. Отчёт печатается, контур с цифрами скачивается в GeoJSON.
 
@@ -137,6 +148,7 @@ ShaharPulse — атлас 208 районов и городов Узбекист
 | Поликлиники и семейные пункты, знаменатель Минздрава | Реестр Минздрава 2026, data.egov.uz 6b1bd5ce | 206 |
 | Врачи, койки, ввод жилья | SIAT 2846, 1432, 4549 | 206 |
 | Ввод 2021–2025: квартиры, ученические места, поликлиники, койки, сети | SIAT 4553, 1907, 1908, 1913, 1910, 1954, 1957 | 206 |
+| ЛЭП, подстанции, парковки, остановки, аптеки, рынки, станции | OpenStreetMap (ODbL), выгрузка Overpass 20.12.2026, `raw/osm_tashkent_infra/` | Ташкент |
 | Аварии сетей | data.egov.uz 6b1be47d, 01.11–05.12.2026 | 43 района |
 | Норма мест в школах и садах | ШНК 2.07.01-23, приложение 5 (lex.uz/docs/-7024185) | — |
 | Границы районов | geoBoundaries / OCHA ROCCA (CC BY 3.0 IGO) + исправления по OSM, см. `raw/boundaries/SOURCES.md` | 208 |
@@ -173,6 +185,8 @@ ShaharPulse — атлас 208 районов и городов Узбекист
   - `js/model.js` — показатели, индекс, рекомендации, симулятор; `js/app.js` — интерфейс; `js/i18n.js` — все строки экрана Ташкента на трёх языках и форматы чисел; `js/tk.js` и `js/city.js` — 3D-город и диаграмма слоёв; `css/pro.css` — шрифты, кнопки и панели (подключается последним); `css/city.css` — оформление экрана Ташкента; `js/tk.js` — 3D-город на весь Ташкент (тайлы, цвет зданий, выбор, спутник); `js/city.js` — разбор слоёв и участок ЖК; `js/walk.js` — граф улиц, маршруты и пешеходная доступность (Дейкстра в браузере); `js/charts.js` — SVG-графики.
   - `data/tk/` — город: тайлы зданий и улиц (z12–14, в каждом здании метры пешком до школы, сада и клиники; 42 МБ вместе с графом), граф улиц в четырёх бинарных файлах, точки, ячейки жителей, контуры районов.
 - `serve.py`, `start_demo.bat`: локальный сервер.
+- `pipeline/build_dash.py`: собирает `app/data/tk/dash.json` для «Аналитики» (около 90 КБ) из `districts.json`, модели города, таблиц SIAT и переписи и выгрузки OpenStreetMap: `python -I -X utf8 pipeline/build_dash.py`. `pipeline/fetch_infra.py` скачивает инфраструктуру OpenStreetMap в `raw/osm_tashkent_infra/` (запросы в `SOURCES.md`).
+- `app/js/dash.js`, `dash-i18n.js`, `css/dash.css`: «Аналитика»; `js/upload.js`: чтение GeoJSON и CSV пользователя; `js/wave.js`: волна 15-минутной зоны («Новая школа»), слой MapLibre с собственным шейдером.
 - `pipeline/build_map_layers.py`: слои карты отдельными файлами в `app/data/tk/` — `cells.geojson` (ячейки 90 м), `poi.geojson` и `poi_sq.geojson` (школы, сады, клиники), `flow_streets.geojson` и `flow_trips.json` (путь в школу). Запуск: `python -I pipeline/build_map_layers.py`; с ключом `--tiles` заново собирает здания в тайлах z12–13.
 - `pipeline/build_indicators.py`: собирает `app/data/districts.json` (`python -I build_indicators.py <Opendata/data> <Demo>`), затем `python -I merge_heat.py ../raw/centrum_heat/districts_heat.geojson ../app/data/districts.json` и `python -I merge_commissioning.py ../raw/siat_commissioning ../app/data/districts.json`.
 - `pipeline/build_tashkent.py`: город целиком из `raw/centrum_heat` (`python -I -X utf8 pipeline/build_tashkent.py`, около минуты): общий граф улиц, расстояния от каждого здания и ячейки до школы, сада и клиники, тайлы зданий (z13–14 — все 257 тыс., z12 — здания от 250 м² или от 9 м высотой), доли по районам, точки для новых школ.

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShaharPulse · Аналитика Ташкента</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pro.css">
+<link rel="stylesheet" href="css/dash.css">
+</head>
+<body class="dz-page">
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><g fill="none" stroke="#1d1d1b" stroke-width="1.2"><rect x=".6" y=".6" width="20.8" height="20.8"/><path d="M7.6 .6v20.8M14.4 .6v20.8M.6 7.6h20.8M.6 14.4h20.8"/></g><rect x="14.4" y="14.4" width="7" height="7" fill="#d9472b"/></svg></span>
+    <div><b>Shahar<span>Pulse</span></b><small id="dzPageSub"></small></div>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="./#m=city" id="dzTabCity"></a><a href="./#m=country" id="dzTabCountry"></a><a class="active" aria-current="page" id="dzTabDash"></a>
+  </nav>
+  <span class="spacer"></span>
+  <div class="langs" id="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="ru">RU</button><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+<section id="dash" class="dz-solo"></section>
+<script type="module">
+import { mountDash, setDashLang } from './js/dash.js';
+import { lang, setLang } from './js/i18n.js';
+
+const TXT = { sub: ['Ташкент по переписи 2026', 'Toshkent 2026 yilgi ro‘yxat bo‘yicha', 'Tashkent by the 2026 census'], city: ['Ташкент', 'Toshkent', 'Tashkent'], country: ['Вся страна', 'Butun mamlakat', 'Whole country'], dash: ['Аналитика', 'Tahlil', 'Analytics'] };
+const head = () => {
+  const i = ['ru', 'uz', 'en'].indexOf(lang());
+  document.getElementById('dzPageSub').textContent = TXT.sub[i];
+  document.getElementById('dzTabCity').textContent = TXT.city[i];
+  document.getElementById('dzTabCountry').textContent = TXT.country[i];
+  document.getElementById('dzTabDash').textContent = TXT.dash[i];
+  document.title = 'ShaharPulse · ' + TXT.dash[i];
+  for (const b of document.querySelectorAll('#langs button')) b.classList.toggle('on', b.dataset.lang === lang());
+};
+setLang(lang()); head();
+document.getElementById('langs').addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (!b) return; setLang(b.dataset.lang); head(); setDashLang(b.dataset.lang); });
+// opened alone, the dashboard hands a district or a file over to the map page through the address
+window.addEventListener('sp:open-district', e => { location.href = './#m=city&d=' + encodeURIComponent(e.detail.id); });
+mountDash(document.getElementById('dash'), { lang: lang() });
+</script>
+</body>
+</html>

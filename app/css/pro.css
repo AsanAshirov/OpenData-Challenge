@@ -98,6 +98,15 @@ body[data-mode="city"] .legend { width: 204px; padding: 11px 13px 10px; }
 .legend .ramp i:first-child { border-radius: 3px 0 0 3px; } .legend .ramp i:last-child { border-radius: 0 3px 3px 0; }
 .legend .rows.one { font: 500 11.5px/1.2 var(--font); }
 .legend .rows.one .sw, .legend .sw { border-radius: 2px; }
+/* the analytics section lies over the map and the report; the map stays as it was underneath */
+#dash.dz-app { position: fixed; inset: 64px 0 0 0; z-index: 15; overflow: auto; background: var(--bg, #f1eee7); }
+body.dash-on .map-card, body.dash-on #panel { visibility: hidden; }
+/* the kinds of facilities are ticked in the legend */
+.legend .rows.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 10px; margin-top: 9px; }
+.legend .pick { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; user-select: none; }
+.legend .pick input { width: 14px; height: 14px; margin: 0; accent-color: var(--ink, #1d1d1b); cursor: pointer; }
+.legend .pick .sw { flex: none; }
+.legend .pick:hover { color: var(--ink, #1d1d1b); }
 /* MapLibre's own controls */
 .maplibregl-ctrl-group { border-radius: var(--rc) !important; border: 1px solid var(--line); box-shadow: var(--float) !important; overflow: hidden; }
 .maplibregl-ctrl-top-right { top: 4px; right: 4px; }

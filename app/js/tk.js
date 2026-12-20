@@ -34,14 +34,23 @@ export const ACCESS_RAMP = ['#f6efe1', '#f0c9b3', '#e59a7b', '#c24b2c', '#8f2f17
 export const ACCESS_LABELS = ['до 5', '5–10', '10–15', '15–20', 'от 20 мин'];
 export const NO_DATA = '#d5d0c4';
 export const HEAT_STOPS = [[-6, '#3f6fa8'], [-2, '#b9cbe0'], [0, '#efece4'], [2, '#e9b59d'], [5, '#c24b2c'], [8, '#7d2412']];
-const stepColor = prop => ['step', ['coalesce', ['get', prop], -1], NO_DATA, 0, ACCESS_RAMP[0], 410, ACCESS_RAMP[1], 810, ACCESS_RAMP[2], 1210, ACCESS_RAMP[3], 1610, ACCESS_RAMP[4]];
+// the metres to a school can be overridden by a state of the feature: a new school put on the map (`ns`)
+const walkVal = prop => (prop === 'ws' || prop === 'ds' ? ['coalesce', ['feature-state', 'ns'], ['get', prop], -1] : ['coalesce', ['get', prop], -1]);
+const stepColor = prop => ['step', walkVal(prop), NO_DATA, 0, ACCESS_RAMP[0], 410, ACCESS_RAMP[1], 810, ACCESS_RAMP[2], 1210, ACCESS_RAMP[3], 1610, ACCESS_RAMP[4]];
 const HEIGHT = ['coalesce', ['get', 'height_m'], 6];
 const HEIGHT_COLOR = ['interpolate', ['linear'], HEIGHT, 4, '#e9e4da', 20, '#f7f5f0', 45, '#ffffff'];
 const HEAT_COLOR = ['interpolate', ['linear'], ['coalesce', ['get', 'anomaly_c'], 0], ...HEAT_STOPS.flat()];
 const KIND_COLOR = ['match', ['get', 'k'], 'school', POI_COLORS.school, 'kindergarten', POI_COLORS.kindergarten, POI_COLORS.clinic];
 const within = p => ['case', ['all', ['>=', ['coalesce', ['get', p], -1], 0], ['<=', ['coalesce', ['get', p], 99999], 1200]], 1, 0];
-const m15Color = props => ['case', ['<', ['coalesce', ['get', props[0]], -1], 0], NO_DATA,
-  ['match', ['+', ...props.map(within)], 0, M15_RAMP[0], 1, M15_RAMP[1], 2, M15_RAMP[2], 3, M15_RAMP[3], M15_RAMP[4]]];
+// the colours of "how many of the chosen kinds are near": none (dark) to all of them (light), for two, three or four kinds
+export const multiRamp = n => Array.from({ length: n + 1 }, (_, h) => M15_RAMP[Math.round(h * 4 / n)]);
+const m15Color = props => {
+  const cols = multiRamp(props.length), arms = cols.slice(0, -1).flatMap((c, h) => [h, c]);
+  return ['case', ['<', ['coalesce', ['get', props[0]], -1], 0], NO_DATA, ['match', ['+', 0, ...props.map(within)], ...arms, cols[cols.length - 1]]];
+};
+const ALL4 = ['school', 'kindergarten', 'clinic', 'park'];
+// the kinds ticked in the legend: with two or more of them "everything nearby" counts only these; their markers are the ones drawn
+const multiKinds = () => (T.kinds && T.kinds.length > 1 ? T.kinds : ALL4);
 const POP_COLOR = ['step', ['get', 'p'], POP_RAMP[0], 41, POP_RAMP[1], 81, POP_RAMP[2], 162, POP_RAMP[3], 324, POP_RAMP[4]];   // 0.81 ha per cell
 const PALE = { height: 1, pop: 1, flow: 1, like: 1, new: 1 };          // analyses drawn on the ground: the buildings stay pale above them
 // cells: tall columns from afar that sink into low blocks at district zoom; in the residents analysis they stay columns
@@ -66,7 +75,7 @@ const FLOW_W = ['interpolate', ['linear'], ['sqrt', ['get', 'f']], 5, 0.7, 30, 4
 const S2 = y => `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-${y}_3857/default/g/{z}/{y}/{x}.jpg`;
 export const S2_YEARS = [2018, 2025];
 
-export const T = { meta: null, sites: [], parks: null, water: null, outlines: null, cells: null, mode: 'school', hover: null, labels: [] };
+export const T = { meta: null, sites: [], parks: null, water: null, outlines: null, cells: null, mode: 'school', kinds: ['school'], hover: null, labels: [] };
 const getJSON = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 // The big layers go to the map as files (pipeline/build_map_layers.py): its worker fetches and parses them. An object
 // handed to setData is first copied value by value on the page's thread, which froze the page for two seconds with the cells.
@@ -96,7 +105,7 @@ const sq = (lon, lat, half) => {
 const fc = features => ({ type: 'FeatureCollection', features });
 const EMPTY = fc([]);
 function bldColor(mode) {
-  const c = PALE[mode] ? HEIGHT_COLOR : mode === 'heat' ? HEAT_COLOR : mode === 'm15' ? m15Color(['ws', 'wk', 'wc', 'wp']) : stepColor(ACCESS[mode].prop);
+  const c = PALE[mode] ? HEIGHT_COLOR : mode === 'heat' ? HEAT_COLOR : mode === 'm15' ? m15Color(multiKinds().map(q => ACCESS[q].prop)) : stepColor(ACCESS[mode].prop);
   return ['case', ['boolean', ['feature-state', 'sel'], false], '#1d1d1b', ['boolean', ['feature-state', 'hover'], false], '#57534a', c];
 }
 
@@ -195,13 +204,19 @@ export function tkProposals(map, onClick) {
     return new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -4] }).setLngLat([p.lon, p.lat]).addTo(map);
   });
 }
+function poiFilter(map) {
+  const f = T.mode === 'flow' ? ['==', ['get', 'k'], 'school'] : T.kinds ? ['in', ['get', 'k'], ['literal', T.kinds]] : null;
+  for (const id of ['tk-poi-c', 'tk-poi-x']) if (map.getLayer(id)) map.setFilter(id, f);
+}
+// remember the ticked kinds; with a map, redraw only the markers (the colours follow at the next tkSetMode)
+export function tkKinds(map, kinds) { T.kinds = kinds.slice(); if (map) poiFilter(map); }
 export function tkSetMode(map, mode) {
   T.mode = mode;
   const set = (id, k, v) => { if (map.getLayer(id)) map.setPaintProperty(id, k, v); };
   set('tk-bld', 'fill-extrusion-color', bldColor(mode));
   if (map.getLayer('tk-cells')) {
     const pop = mode === 'pop', like = mode === 'like';
-    set('tk-cells', 'fill-extrusion-color', ACCESS[mode] ? stepColor(ACCESS[mode].cell) : mode === 'm15' ? m15Color(['ds', 'dk', 'dc', 'dp']) : pop ? POP_COLOR : like ? LIKE_COLOR : mode === 'heat' ? CELL_HEAT : '#e4ded2');
+    set('tk-cells', 'fill-extrusion-color', ACCESS[mode] ? stepColor(ACCESS[mode].cell) : mode === 'm15' ? m15Color(multiKinds().map(q => ACCESS[q].cell)) : pop ? POP_COLOR : like ? LIKE_COLOR : mode === 'heat' ? CELL_HEAT : '#e4ded2');
     map.setLayerZoomRange('tk-cells', 0, pop || like ? 24 : 13.05);
     set('tk-cells', 'fill-extrusion-height', pop ? CELL_H_POP : like ? CELL_H_LIKE : CELL_H);
     set('tk-cells', 'fill-extrusion-opacity', pop || like ? 0.92 : mode === 'flow' || mode === 'new' ? 0 : CELL_OP);
@@ -219,7 +234,7 @@ export function tkSetMode(map, mode) {
   set('tk-d-fill', 'fill-opacity', PALE[mode] || mode === 'heat' ? D_FILL_OP_FAINT : D_FILL_OP);
   // the way to school: only schools stay, as tall as the children who walk to them; streets and walkers come on
   const flow = mode === 'flow';
-  for (const id of ['tk-poi-c', 'tk-poi-x']) if (map.getLayer(id)) map.setFilter(id, flow ? ['==', ['get', 'k'], 'school'] : null);
+  poiFilter(map);
   set('tk-poi-x', 'fill-extrusion-height', flow ? POI_H_FLOW : POI_H);
   set('tk-poi-c', 'circle-radius', flow ? POI_R_FLOW : POI_R);
   for (const id of ['tk-flow', 'tk-walk']) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', flow && T.shown ? 'visible' : 'none');
@@ -362,6 +377,30 @@ export function tkSelectBuilding(map, id) {
   if (T.selB != null) map.setFeatureState({ source: 'tk', sourceLayer: 'buildings', id: T.selB }, { sel: false });
   T.selB = id;
   if (id != null) map.setFeatureState({ source: 'tk', sourceLayer: 'buildings', id }, { sel: true });
+}
+// Buildings of the loaded tiles inside a box [w, s, e, n]: fn(id, lon, lat, metres to a school) once per building.
+// It reads the tiles the map already holds and only the first corner of each outline, straight from the encoded geometry:
+// going through querySourceFeatures would build GeoJSON for every building of every cached tile (a second or so).
+export function tkBuildingsIn(map, box, fn) {
+  const tm = map.style?.tileManagers?.tk; if (!tm?.getIds) return false;
+  const [w, s, e, n] = box, lat = t => Math.atan(Math.sinh(Math.PI * (1 - 2 * t))) * 180 / Math.PI, seen = new Set();
+  for (const key of tm.getIds()) {
+    const tile = tm.getTileByID(key), fi = tile?.latestFeatureIndex; if (!fi) continue;
+    const { x, y, z } = tile.tileID.canonical, z2 = 2 ** z;
+    if ((x + 1) / z2 * 360 - 180 < w || x / z2 * 360 - 180 > e || lat(y / z2) < s || lat((y + 1) / z2) > n) continue;
+    let L; try { L = fi.loadVTLayers().buildings; } catch (err) { continue; }
+    if (!L) continue;
+    for (let i = 0; i < L.length; i++) {
+      const f = L.feature(i); if (f.id == null || seen.has(f.id)) continue;
+      let px, py;
+      if (f._pbf && f._geometry != null) { const pbf = f._pbf; pbf.pos = f._geometry; pbf.readVarint(); pbf.readVarint(); px = pbf.readSVarint(); py = pbf.readSVarint(); }
+      else { const g = f.loadGeometry(); px = g[0][0].x; py = g[0][0].y; }
+      const lon = (x + px / f.extent) / z2 * 360 - 180, la = lat((y + py / f.extent) / z2);
+      if (lon < w || lon > e || la < s || la > n) continue;
+      seen.add(f.id); fn(f.id, lon, la, f.properties.ws);
+    }
+  }
+  return true;
 }
 export function tkSet(map, source, data) { const s = map.getSource(source); if (s) s.setData(data || EMPTY); }
 // tall thin posts: a selected facility, the ends of the routes

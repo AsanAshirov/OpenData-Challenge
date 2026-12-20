@@ -3,11 +3,13 @@ import {
   simulate, SETTINGS, fmtInt, fmt1, fmtK, kinderGapPct, plural, sownHa, ruralPop,
 } from './model.js';
 import { hbars, groupedBars, lineForecast } from './charts.js';
+import { waveLayer } from './wave.js';
+import { readGeoFile, clearUploaded, uploaded } from './upload.js';
 import { loadGraph, nearestNode, reach, reachQuads, reachablePois, poisWithin, nearestByKind, routeQuads, BANDS, WALK_SPEED } from './walk.js';
 import { showCity, toggleExplode, resetExplode, drawDevelopment, clearDevelopment, setCityFiles, setPlate, setPlateTexts, cutSquare, CUT_R, POI_COLORS } from './city.js';
 import {
   T, tkLoad, tkCells, tkAddLayers, tkAddCells, tkShow, tkProposals, tkSetMode, tkLabels, tkHover, tkSelectBuilding, tkSet, tkPosts, tkSatellite, buildCut, cutWalk, cutCount, residentsAround,
-  tkFlows, tkAef, tkAefBin, tkNewYear, tkSimilar, LIKE_RAMP, NEW_RAMP, NEW_STEPS, ACCESS, ACCESS_RAMP, M15_RAMP, POP_RAMP, FLOW_STOPS, HEAT_STOPS, S2_YEARS,
+  tkFlows, tkAef, tkAefBin, tkNewYear, tkSimilar, tkKinds, tkBuildingsIn, multiRamp, LIKE_RAMP, NEW_RAMP, NEW_STEPS, ACCESS, ACCESS_RAMP, M15_RAMP, POP_RAMP, FLOW_STOPS, HEAT_STOPS, S2_YEARS,
 } from './tk.js';
 import { t, lang, setLang, nInt, n1, nK, pct, dName, dShort } from './i18n.js';
 
@@ -30,7 +32,7 @@ const S = {
   mode: 'city', back: 'city', tool: null, draw: null, layer: 'index', weights: Object.fromEntries(COMPONENTS.map(c => [c.key, c.w])),
   sel: null, is3d: false, public: false,
   sim: { apts: 1500, floors: 16, year: 2028, schoolSeats: 0, kgSeats: 0, site: null },
-  city: { exploded: false, areas: null, show: {}, placing: false, color: 'school', focus: null, sel: null, pins: [], sat: false, satT: 0, playing: false },
+  city: { exploded: false, areas: null, show: {}, placing: false, color: 'school', kinds: ['school'], focus: null, sel: null, pins: [], sat: false, satT: 0, playing: false },
   board: 'soc',
 };
 let D, map, breaks = [], comps = [];
@@ -145,7 +147,7 @@ function onMapLoad() {
   });
   map.on('dblclick', e => { if (S.mode === 'city' && S.tool) { e.preventDefault(); if (S.tool === 'area') finishArea(); else setTool(null); } });
   if (S.mode === 'city') countryLayers(false);   // the demo opens on Tashkent: the country layers stay out of sight until asked for
-  setMode(S.mode, true);
+  Promise.resolve(setMode(S.mode, true)).then(() => { if (S.wantDash) { S.wantDash = false; openDash(); } });
 }
 
 /* ---------- map colouring ---------- */
@@ -178,14 +180,16 @@ function cityLegend() {
   const ramp = (cols, ticks) => `<div class="ramp">${cols.map(c => `<i style="background:${c}"></i>`).join('')}</div><div class="ticks">${ticks.map(x => `<span>${x}</span>`).join('')}</div>`;
   const grad = (stops, ticks) => `<div class="ramp"><i style="background:linear-gradient(90deg,${stops.map(x => x[1]).join(',')})"></i></div><div class="ticks">${ticks.map(x => `<span>${x}</span>`).join('')}</div>`;
   const top = ACCESS[mode] ? `<div class="ttl">${t('lg.walk')}</div>${ramp(ACCESS_RAMP, ['<5', '5+', '10+', '15+', '20+'])}`
-    : mode === 'm15' ? `<div class="ttl">${t('lg.m15')}</div>${ramp(M15_RAMP, ['0', '1', '2', '3', '4'])}`
+    : mode === 'm15' ? `<div class="ttl">${t('lg.m15', { n: multiN() })}</div>${ramp(multiRamp(multiN()), Array.from({ length: multiN() + 1 }, (_, i) => String(i)))}`
     : mode === 'pop' ? `<div class="ttl">${t('lg.pop')}</div>${ramp(POP_RAMP, ['<50', '50+', '100+', '200+', '400+'])}`
     : mode === 'flow' ? `<div class="ttl">${t('lg.flow')}</div>${grad(FLOW_STOPS, ['25', '300', nInt(1500), nInt(5000) + '+'])}`
     : mode === 'heat' ? `<div class="ttl">${t('lg.heat')}</div>${grad(HEAT_STOPS, ['−6', '0', '+8'])}`
     : mode === 'new' ? `<div class="ttl">${t('lg.new')}</div>${ramp(NEW_RAMP, ['2018', '2020', '2022', '2024'])}`
     : `<div class="ttl">${t('lg.like')}</div>${ramp(LIKE_RAMP, ['', '20%', '10%', '5%', '2%'])}`;
-  const kinds = { school: 'lg.s', kindergarten: 'lg.k', clinic: 'lg.c' };
-  return `${top}<div class="rows one">${Object.entries(kinds).filter(([k]) => mode !== 'flow' || k === 'school').map(([k, v]) => `<span><i class="sw" style="background:${POI_COLORS[k]}"></i>${t(v)}</span>`).join('')}</div>`;
+  // the kinds are ticked here: in a walking topic the map and the report count the ticked ones, elsewhere only their markers follow
+  if (mode === 'flow') return `${top}<div class="rows one"><span><i class="sw" style="background:${POI_COLORS.school}"></i>${t('lg.s')}</span></div>`;
+  const walk = ACCESS[mode] || mode === 'm15';
+  return `${top}<div class="rows one picks">${(walk ? KINDS4 : KINDS4.slice(0, 3)).map(q => `<label class="pick"><input type="checkbox" data-kind="${q}"${S.city.kinds.includes(q) ? ' checked' : ''}><i class="sw" style="background:${TOPIC_COLOR[q]}"></i>${t(LG_KEY[q])}</label>`).join('')}</div>`;
 }
 function renderMapTitle() {
   const d = S.sel && D.byId[S.sel];
@@ -215,7 +219,14 @@ const rankedCount = () => D.districts.filter(x => x._rank).length;
 
 /* ---------- modes ---------- */
 function wireTopbar() {
-  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { stopStory(); setMode(b.dataset.mode); });
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { stopStory(); if (b.dataset.mode === 'dash') openDash(); else { closeDash(); setMode(b.dataset.mode); } });
+  // the analytics section talks to the map through window events
+  window.addEventListener('sp:open-district', async e => { const id = e.detail?.id; closeDash(); if (S.mode !== 'city') await setMode('city'); if (id && D.byId[id]) focusDistrict(id); });
+  window.addEventListener('sp:show-on-map', async e => { closeDash(); if (S.mode !== 'city') await setMode('city'); if (e.detail?.fc) showUser(e.detail.fc === uploaded.fc ? { ...uploaded, ...e.detail } : e.detail); });
+  $('#fileUp').onchange = async () => { const f = $('#fileUp').files[0]; $('#fileUp').value = ''; if (f) await loadUserFile(f); };
+  const mc = $('.map-card');
+  mc.addEventListener('dragover', e => { if (S.mode === 'city' && [...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
+  mc.addEventListener('drop', e => { if (S.mode !== 'city' || !e.dataTransfer?.files?.length) return; e.preventDefault(); loadUserFile(e.dataTransfer.files[0]); });
   $('#publicMode').onchange = e => { S.public = e.target.checked; document.body.classList.toggle('public', S.public); if (S.public && S.mode === 'sim') setMode('passport'); else render(); };
   $('#btnSources').onclick = openSources;
   $('#btnBoard').onclick = openBoard;
@@ -230,12 +241,14 @@ function wireTopbar() {
   $('#btnData').onclick = openData;
   $('#btnMore').onclick = () => { topicPop(false); morePop(); };
   $('#btnTopic').onclick = () => { morePop(false); topicPop(); };
+  $('#legend').addEventListener('change', e => { const q = e.target?.dataset?.kind; if (q) toggleKind(q); });
   $('#btnX3d').onclick = async () => { stopStory(); morePop(false); topicPop(false); setTool(null, true); await setExploded(!S.city.exploded); renderChrome(); renderCity(); renderLegend(); };
   $('#btnOrbit').onclick = () => { morePop(false); topicPop(false); if (S.city.orbiting) stopOrbit(); else orbit(); };
   document.addEventListener('pointerdown', e => {   // a click anywhere else closes the open list
     if (!$('#rail').hidden && !e.target.closest('#rail, #btnTopic')) topicPop(false);
     if (!$('#morePop').hidden && !e.target.closest('#morePop, #btnMore')) morePop(false);
   });
+  $('#btnNew').onclick = () => { stopStory(); morePop(false); topicPop(false); if (S.city.exploded) collapseNow(); setTool(S.tool === 'school' ? null : 'school'); };
   $('#btnArea').onclick = () => {
     if (S.tool === 'area') { if (S.draw.pts.length >= 3) finishArea(); else setTool(null); return; }
     stopStory(); if (S.city.exploded) collapseNow();
@@ -256,12 +269,13 @@ function wireTopbar() {
 }
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
-  if (h.get('m')) S.mode = h.get('m');
+  if (h.get('m') === 'dash') { S.wantDash = true; S.mode = S.mode || 'city'; }
+  else if (h.get('m')) S.mode = h.get('m');
   if (h.get('d') && D.byId[h.get('d')]) S.sel = h.get('d');
   if (h.get('l') && LAYERS[h.get('l')]) S.layer = h.get('l');
 }
 function writeHash() {
-  const h = new URLSearchParams({ m: S.mode }); if (S.sel) h.set('d', S.sel); if (S.layer !== 'index') h.set('l', S.layer);
+  const h = new URLSearchParams({ m: S.dash ? 'dash' : S.mode }); if (S.sel && !S.dash) h.set('d', S.sel); if (S.layer !== 'index') h.set('l', S.layer);
   history.replaceState(null, '', '#' + h.toString());
 }
 function set3d(on) {
@@ -698,6 +712,11 @@ function cityAgg(kind) {
 /* ---------- the Tashkent screen: topic -> place -> answer ---------- */
 const TOPICS = [['g.walk', ['school', 'kindergarten', 'clinic', 'park', 'm15']], ['g.people', ['pop', 'flow']], ['g.sat', ['new', 'like']], ['g.env', ['heat']]];
 const KINDS4 = ['school', 'kindergarten', 'clinic', 'park'];
+const LG_KEY = { school: 'lg.s', kindergarten: 'lg.k', clinic: 'lg.c', park: 'lg.p' };
+// how many kinds "everything nearby" counts: the ticked ones when two or three are ticked, otherwise all four
+const multiKs = () => (S.city.kinds.length > 1 ? S.city.kinds : KINDS4);
+const multiN = () => multiKs().length;
+const topicName = (mode = S.city.color) => (mode === 'm15' && multiN() < 4 ? multiKs().map(q => t(LG_KEY[q])).join(' + ') : t('tp.' + mode));
 const CELL_KEY = { school: 'ds', kindergarten: 'dk', clinic: 'dc', park: 'dp' };
 const CELL_HA = 0.81;
 const YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
@@ -742,6 +761,30 @@ function cellStats(test, full) {
   }
   return o;
 }
+// share of residents by how many of the kinds `ks` are within 15 minutes on foot: [none, one, ..., all of them]
+function multiOf(sc, ks) {
+  const c = T.cells, k = cellScale(); if (!c || !k) return null;
+  const area = sc.kind === 'area', store = area ? (S.area.st.ms ||= {}) : (S.city.ms ||= {}), key = (sc.id || sc.kind) + '|' + ks.join();
+  if (store[key] !== undefined) return store[key];
+  const cols = ks.map(q => c[CELL_KEY[q]]), out = new Array(ks.length + 1).fill(0), test = area ? S.area.st.cellTest : null, di = sc.id ? c.districts.indexOf(sc.id) : -1;
+  let st = 0;
+  for (let i = 0; i < c.pop.length; i++) {
+    if (!c.pop[i] || c.ds[i] < 0 || (di >= 0 && c.di[i] !== di) || (test && !test(i))) continue;
+    const p = c.pop[i] * k[c.di[i]];
+    let have = 0;
+    for (const a of cols) if (a && a[i] >= 0 && a[i] <= 1200) have++;
+    out[have] += p; st += p;
+  }
+  return (store[key] = st ? out.map(v => v / st) : null);
+}
+// the district value under the columns for "everything nearby": the pipeline's for all four kinds, the cells' for a narrower choice
+function farMulti() {
+  const ks = multiKs();
+  for (const f of T.districts?.features || []) {
+    const id = f.properties.geo_id, m = ks.length === 4 ? T.meta.districts[id]?.m15 : multiOf({ kind: 'district', id }, ks);
+    f.properties.far_m15 = m ? 1 - m[m.length - 1] : null;
+  }
+}
 function cellsOf(fid) {
   const c = T.cells; if (!c) return null;
   S.city.cs ||= {};
@@ -784,6 +827,7 @@ function areaStats(pts) {
     density: cs.n ? cs.pop / (cs.n * CELL_HA) : null,
     heat: cs.pop && c.an ? { hot: cs.hot / cs.pop, mean: cs.an / cs.pop, canopy: cs.ca / cs.n / 100 } : null,
     flow: { kids: cs.kids, far15: cs.far15k || 0, b30: cs.far30k || 0 }, fresh: null };
+  if (c) X.cellTest = i => inside(c.lon[i], c.lat[i]);
   const first = g => (g.type === 'Polygon' ? g.coordinates[0][0] : g.coordinates[0][0][0]);
   for (const q of KINDS4) {
     X.far[q] = cs.std[q] ? cs.far[q] / cs.std[q] : null;
@@ -808,7 +852,10 @@ function topicRows(mode) {
   const mk = fn => ids.map(id => ({ id, ...fn(D.byId[id], M.districts[id], id) }));
   let rows;
   if (ACCESS[mode]) rows = mk((x, q) => ({ v: 1 - q[mode][2], text: pct(1 - q[mode][2]), small: t('acc.row', { n: rk((1 - q[mode][2]) * x.pop) }) }));
-  else if (mode === 'm15') return mk((x, q) => ({ v: q.m15[4], text: pct(q.m15[4]), small: t('acc.row', { n: rk(q.m15[4] * x.pop) }) })).sort((a, b) => a.v - b.v);
+  else if (mode === 'm15') {
+    const ks = multiKs(), all = (q, id) => { const m = ks.length === 4 ? q.m15 : multiOf({ kind: 'district', id }, ks); return m ? m[m.length - 1] : 0; };
+    return mk((x, q, id) => { const v = all(q, id); return { v, text: pct(v), small: t('acc.row', { n: rk(v * x.pop) }) }; }).sort((a, b) => a.v - b.v);
+  }
   else if (mode === 'flow' && M.flow) rows = mk((x, q, id) => { const b = M.flow.by_district[id] || { kids: 1, far15: 0 }; return { v: b.far15, text: '≈ ' + rk(b.far15), small: t('flow.row', { p: pct(b.far15 / b.kids), n: nK(b.kids) }) }; });
   else if (mode === 'new' && A) rows = mk((x, q, id) => { const a = A.districts[id] || {}; return { v: a.ha_new || 0, text: `${nInt(a.ha_new || 0)} ${t('u.ha')}`, small: t('new.row', { p: pct(a.share_new || 0) }) }; });
   else if (mode === 'like' && L) rows = mk((x, q, id) => ({ v: L.by[id] || 0, text: '≈ ' + rk(L.by[id] || 0), small: t('like.row', { p: pct((L.by[id] || 0) / (L.pop || 1)) }) }));
@@ -841,9 +888,10 @@ function topicBlock(mode, X, sc, C) {
     if (mode === 'school' && d && d.shift2plus_pct != null) tiles.push(tile(`${n1(d.shift2plus_pct)}%`, t('acc.shift')));
     if (mode === 'school' && !area) extra = propBlock();
   } else if (mode === 'm15') {
-    const m = X.m15, lack = KINDS4.map(q => [q, X.far[q] ?? 0]).sort((a, b) => b[1] - a[1])[0];
-    big = m ? pct(m[4]) : '—'; lbl = t('m15.big');
-    if (m) tiles = [tile('≈ ' + rk((m[0] + m[1]) * X.pop), t('m15.t1'), 'hot'), tile(pct(lack[1]), t('m15.t2', { what: t('tp.' + lack[0]).toLowerCase() })), tile(X.park300 == null ? '—' : pct(X.park300), t('m15.t3'))];
+    const ks = multiKs(), four = ks.length === 4, m = four ? X.m15 : multiOf(sc, ks), lack = ks.map(q => [q, X.far[q] ?? 0]).sort((a, b) => b[1] - a[1])[0];
+    big = m ? pct(m[ks.length]) : '—'; lbl = four ? t('m15.big') : t('multi.big', { what: ks.map(q => t('tp.' + q).toLowerCase()).join(', ') });
+    if (m) tiles = [four ? tile('≈ ' + rk((m[0] + m[1]) * X.pop), t('m15.t1'), 'hot') : tile('≈ ' + rk(m[0] * X.pop), t('multi.t1'), 'hot'), tile(pct(lack[1]), t('m15.t2', { what: t('tp.' + lack[0]).toLowerCase() }))];
+    if (m && four) tiles.push(tile(X.park300 == null ? '—' : pct(X.park300), t('m15.t3')));
   } else if (mode === 'pop') {
     big = area ? '≈ ' + rk(X.pop) : nInt(X.pop); lbl = t(area ? 'pop.big.a' : 'pop.big');
     tiles = [tile(cnt(X.kids), t('pop.t1')), tile(cnt(X.k36), t('pop.t2')), tile(X.density ? nInt(X.density) : '…', t('pop.t3'))];
@@ -877,7 +925,7 @@ function topicBlock(mode, X, sc, C) {
     if (h) tiles = [tile(pct(h.canopy), t('heat.t1')), tile(`${signed1(h.mean)} °C`, t('heat.t2'), h.mean > 0.5 ? 'hot' : '')];
     if (h && sc.kind === 'city') { const top = topicRows('heat')[0]; if (top) tiles.push(tile(esc(dShort(D.byId[top.id])), t('heat.t3'), 'sm')); }
   }
-  return `<div class="r-topic"><div class="r-k"><i></i>${t('tp.' + mode)}</div><div class="r-big${txt ? ' txt' : ''}">${big}</div><div class="r-lbl">${lbl}</div>
+  return `<div class="r-topic"><div class="r-k"><i></i>${esc(topicName(mode))}</div><div class="r-big${txt ? ' txt' : ''}">${big}</div><div class="r-lbl">${lbl}</div>
     ${tiles.length ? `<div class="r-tiles${tiles.length % 2 === 0 ? ' two' : ''}">${tiles.join('')}</div>` : ''}${extra}</div>`;
 }
 function labelItems() {
@@ -966,6 +1014,8 @@ function wireCity() {
 function cityHover(e) {
   const tip = $('#tooltip'), cv = map.getCanvas();
   if (S.mode !== 'city' || !e || S.city.exploded || S.city.placing || S.tool) { tkHover(map, null); tip.hidden = true; if (!S.city.placing && !S.tool) cv.style.cursor = ''; return; }
+  const u = userHit(e.point);
+  if (u) { tkHover(map, null); cv.style.cursor = 'pointer'; tip.innerHTML = userTip(u); tip.hidden = false; const r = map.getContainer().getBoundingClientRect(); tip.style.left = Math.min(e.point.x + 14, r.width - 300) + 'px'; tip.style.top = Math.min(e.point.y + 14, r.height - 90) + 'px'; return; }
   const f = cityHit(e.point), id = f?.layer.id || '', mode = S.city.color;
   tkHover(map, id === 'tk-bld' ? f.id : null);
   let html = '';
@@ -974,11 +1024,11 @@ function cityHover(e) {
   else if (id === 'tk-prop-x') { const p = T.meta.school_sites[f.properties.n - 1]; html = `<b>${t('tip.prop')}</b><br><span class="v">≈ ${nInt(r100(p.pop))}</span> ${t('acc.prop.row')}`; }
   else if (id === 'tk-bld') {
     const p = f.properties, k = accessKind();
-    const have = ['ws', 'wk', 'wc', 'wp'].filter(q => p[q] != null && p[q] >= 0 && p[q] <= 1200).length;
-    html = `<b>${t('tip.bld', { h: nInt(p.height_m) })}</b><span class="m">${t('tip.routes')}</span><br>` + (mode === 'm15' ? t('tip.in15', { n: `<span class="v">${have}</span>` }) : `${t('tp.' + k)}: <span class="v">${walkMin(p[ACCESS[k].prop])}</span>`);
+    const of = multiKs().map(q => ACCESS[q].prop), have = of.filter(q => p[q] != null && p[q] >= 0 && p[q] <= 1200).length;
+    html = `<b>${t('tip.bld', { h: nInt(p.height_m) })}</b><span class="m">${t('tip.routes')}</span><br>` + (mode === 'm15' ? t('tip.in15', { n: `<span class="v">${have}</span>`, of: of.length }) : `${t('tp.' + k)}: <span class="v">${walkMin(p[ACCESS[k].prop])}</span>`);
   } else if (id === 'tk-d-fill' && map.getZoom() < 12.2) {
     const d = D.byId[f.properties.geo_id], row = topicRows(mode).find(r => r.id === d.id);
-    html = `<b>${esc(dName(d))}</b><span class="m">${t('tip.res', { n: nInt(d.pop) })}</span>${row ? `<br>${t('tp.' + mode)}: <span class="v">${row.text}</span>` : ''}`;
+    html = `<b>${esc(dName(d))}</b><span class="m">${t('tip.res', { n: nInt(d.pop) })}</span>${row ? `<br>${esc(topicName(mode))}: <span class="v">${row.text}</span>` : ''}`;
   }
   cv.style.cursor = html ? 'pointer' : '';
   tip.hidden = !html; if (!html) return;
@@ -998,6 +1048,8 @@ function cityClick(e) {
 function clearSel(rerender) {
   if (!S.city.sel) return;
   S.city.sel = null;
+  if (W.obj) W.obj.clear();
+  clearGain();
   if (map.getSource('tk')) { tkSelectBuilding(map, null); tkSet(map, 'tk-route'); tkSet(map, 'tk-catch'); tkSet(map, 'tk-mark'); }
   for (const m of S.city.pins) m.remove(); S.city.pins = [];
   if (rerender && S.mode === 'city') { renderCity(); renderLegend(); }
@@ -1077,15 +1129,130 @@ async function selectProposal(i) {
   stopOrbit(); map.flyTo({ center: [p.lon, p.lat], zoom: 14.1, pitch: 58, bearing: map.getBearing(), duration: 1600 });
   await drawCatch(sel, [p.lon, p.lat], 300);
 }
+// The 15-minute zone of a school runs out along the streets as a wave. For a school that is not there yet
+// (a new one or one of the proposed places) the houses it brings within 15 minutes change colour as the wave reaches them.
+const W = { obj: null };
+function wave() {
+  W.obj ||= waveLayer('tk-wave', () => S.mode === 'city' && !S.city.exploded);
+  if (!map.getLayer('tk-wave')) map.addLayer(W.obj.layer, map.getLayer('tk-bld') ? 'tk-bld' : undefined);
+  return W.obj;
+}
+function clearGain() {
+  const g = S.city.nsState; if (!g) return;
+  S.city.nsState = null;
+  for (const id of g.b) map.removeFeatureState({ source: 'tk', sourceLayer: 'buildings', id }, 'ns');
+  if (map.getSource('tk-cells')) for (const id of g.c) map.removeFeatureState({ source: 'tk-cells', id }, 'ns');
+}
+const still = (max = 3000) => new Promise(res => {
+  if (!map.isMoving()) return setTimeout(res, 60);
+  const tm = setTimeout(res, max);
+  map.once('moveend', () => { clearTimeout(tm); setTimeout(res, 60); });
+});
+const boxAround = (c, m) => { const kx = 1 / (111320 * Math.cos(c[1] * Math.PI / 180)), ky = 1 / 111320; return [c[0] - m * kx, c[1] - m * ky, c[0] + m * kx, c[1] + m * ky]; };
+// who a school at `c` would bring within 15 minutes: the 90 m cells by their street distance to it
+function schoolGain(G, R, c) {
+  const C = T.cells, k = cellScale(); if (!C || !k) return null;
+  const [w, s, e, n] = boxAround(c, 1400), id = districtAt(c), di = id ? C.districts.indexOf(id) : -1, list = [];
+  let zone = 0;
+  for (let i = 0; i < C.pop.length; i++) {
+    if (!C.pop[i] || C.ds[i] < 0 || C.lon[i] < w || C.lon[i] > e || C.lat[i] < s || C.lat[i] > n) continue;
+    const nn = nearestNode(G, [C.lon[i], C.lat[i]]); if (nn.i < 0 || nn.d > 200) continue;
+    const nd = R.dist[nn.i] + nn.d; if (!(nd <= 1200)) continue;
+    const p = C.pop[i] * k[C.di[i]], far = C.ds[i] > 1200;
+    zone += p;
+    if (nd < C.ds[i]) list.push({ i, nd, p, gain: far, own: C.di[i] === di, kid: p * (D.byId[C.districts[C.di[i]]]?.share_7_17 || 0) });
+  }
+  list.sort((a, b) => a.nd - b.nd);
+  const gained = list.filter(x => x.gain), sum = (a, f) => a.reduce((q, x) => q + f(x), 0);
+  const g = sum(gained, x => x.p), dg = sum(gained.filter(x => x.own), x => x.p);
+  return { list, gained: g, dGain: dg, kids: sum(gained, x => x.kid), zone, district: id };
+}
+// the street corners reached by the walk on a grid of 60 m cells: a house is joined to the nearest of them within 200 m
+function reachedGrid(G, R) {
+  const lat0 = G.ll[2 * R.seen[0] + 1] / 1e6, mx = 111320 * Math.cos(lat0 * Math.PI / 180), my = 111320, cs = 60, cx = cs / mx, cy = cs / my, grid = new Map();
+  for (const u of R.seen) {
+    const x = G.ll[2 * u] / 1e6, y = G.ll[2 * u + 1] / 1e6, key = Math.floor(x / cx) * 100003 + Math.floor(y / cy);
+    let a = grid.get(key); if (!a) grid.set(key, a = []);
+    a.push(x, y, R.dist[u]);
+  }
+  return p => {
+    const gx = Math.floor(p[0] / cx), gy = Math.floor(p[1] / cy);
+    let bd2 = 40000, best = Infinity;
+    for (let r = 0; r <= 4; r++) {
+      for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) {
+        if (Math.abs(i) !== r && Math.abs(j) !== r) continue;
+        const a = grid.get((gx + i) * 100003 + gy + j); if (!a) continue;
+        for (let k = 0; k < a.length; k += 3) { const dx = (a[k] - p[0]) * mx, dy = (a[k + 1] - p[1]) * my, d2 = dx * dx + dy * dy; if (d2 < bd2) { bd2 = d2; best = a[k + 2] + Math.sqrt(d2); } }
+      }
+      if (best < Infinity && bd2 <= (r * cs) * (r * cs)) break;   // nothing in a farther ring can be closer
+    }
+    return best;
+  };
+}
+// the houses of the loaded tiles that a school at `c` brings closer: [metres, id]; `seen` keeps the ones already looked at
+function bldGain(near, c, seen) {
+  const out = [];
+  tkBuildingsIn(map, boxAround(c, 1300), (id, lon, lat, ws) => {
+    if (seen.has(id)) return; seen.add(id);
+    const nd = near([lon, lat]);
+    if (nd <= 1200 && !(ws != null && ws >= 0 && ws <= nd)) out.push([nd, id]);
+  });
+  return out;
+}
 async function drawCatch(sel, c, snap) {
   const G = await loadGraph(); if (S.city.sel !== sel) return;
+  const gainOn = sel.type !== 's';
+  if (gainOn) await tkCells();
+  if (S.city.sel !== sel) return;
   const sn = nearestNode(G, c);
-  if (sn.i >= 0 && sn.d <= snap) {
-    const R = reach(G, sn.i, 1200 - Math.min(sn.d, 150));
-    for (const u of R.seen) R.dist[u] += Math.min(sn.d, 150);
-    tkSet(map, 'tk-catch', reachQuads(G, R, 4));
+  if (sn.i < 0 || sn.d > snap) { if (sel.type === 'n') { sel.res = { far: true }; renderCity(); } return renderLegend(); }
+  const off = Math.min(sn.d, 150), R = reach(G, sn.i, 1200 - off);
+  for (const u of R.seen) R.dist[u] += off;
+  const wv = wave(); wv.set(G, R, c);
+  const g = gainOn ? schoolGain(G, R, c) : null;
+  if (g && sel.type === 'n') { sel.res = { ...g, counting: true }; renderCity(); }
+  await still(3200); if (S.city.sel !== sel) return;
+  // while the wave runs only the counter follows it; the houses change colour in one go when it has spread:
+  // every change of colour re-sends the colours of a whole tile to the graphics card, so it is done once, not every frame
+  const cells = g ? g.list : [], st = S.city.nsState = { b: [], c: [] };
+  let ci = 0, cum = 0;
+  await wv.play(2400, 1200, r => {
+    if (S.city.sel !== sel) return wv.stop();
+    for (; ci < cells.length && cells[ci].nd <= r; ci++) if (cells[ci].gain) cum += cells[ci].p;
+    const el = sel.type === 'n' && $('#nsGain'); if (el) el.textContent = '+' + nInt(r100(cum));
+  });
+  if (S.city.sel !== sel) return;
+  if (g) {
+    if (map.getSource('tk-cells')) for (const x of cells) { map.setFeatureState({ source: 'tk-cells', id: x.i }, { ns: x.nd }); st.c.push(x.i); }
+    const near = reachedGrid(G, R), seen = new Set(), [w, s, e, n] = boxAround(c, 1300);
+    const paint = () => { if (S.city.sel !== sel || S.city.nsState !== st) return; for (const [d, id] of bldGain(near, c, seen)) { map.setFeatureState({ source: 'tk', sourceLayer: 'buildings', id }, { ns: d }); st.b.push(id); } };
+    paint();
+    // houses of tiles that arrive later get their colour as their tile comes in
+    let tm = 0;
+    const lat = t => Math.atan(Math.sinh(Math.PI * (1 - 2 * t))) * 180 / Math.PI;
+    const onTile = ev => {
+      if (S.city.nsState !== st) return map.off('sourcedata', onTile);
+      const id = ev.sourceId === 'tk' && ev.tile?.tileID?.canonical; if (!id || tm) return;
+      const z2 = 2 ** id.z; if ((id.x + 1) / z2 * 360 - 180 < w || id.x / z2 * 360 - 180 > e || lat(id.y / z2) < s || lat((id.y + 1) / z2) > n) return;
+      tm = setTimeout(() => { tm = 0; paint(); }, 400);
+    };
+    map.on('sourcedata', onTile); setTimeout(() => map.off('sourcedata', onTile), 30000);
   }
+  if (sel.type === 'n') { sel.res.counting = false; renderCity(); }
   renderLegend();
+}
+// "new school": put a school anywhere and see whom it would bring within 15 minutes on foot
+async function placeSchool(c) {
+  stopStory(); stopOrbit();
+  if (S.city.color !== 'school') await setCityColor('school');
+  clearSel();
+  const sel = S.city.sel = { type: 'n', c, district: districtAt(c) };
+  tkPosts(map, [{ lon: c[0], lat: c[1], h: 150, half: 4, c: '#d9472b' }]);
+  S.city.pins = [pin(c, t('ns.title'), 'plate')];
+  panel.scrollTop = 0; renderCity(); renderLegend();
+  // zoom 13.6 shows the whole zone and reads the zoom 13 tiles, which come in faster than the zoom 14 ones
+  if (map.getZoom() < 13.4 || map.getPitch() < 40) map.flyTo({ center: c, zoom: 13.6, pitch: 56, bearing: map.getBearing(), duration: 1500 });
+  await drawCatch(sel, c, 300);
 }
 function focusDistrict(id) {
   S.city.focus = id || null; if (id) S.sel = id;
@@ -1095,15 +1262,30 @@ function focusDistrict(id) {
   cityCamera(1500); writeHash(); renderCity(); renderLegend(); panel.scrollTop = 0;
 }
 // set the topic without drawing anything (the guided tour sets it before it opens the city)
-function cityTopic(mode) {
+function cityTopic(mode, keep) {
   stopYears();
+  // a walking topic names its kinds; "everything nearby" means all four unless the legend has just ticked a narrower set
+  if (ACCESS[mode]) S.city.kinds = [mode];
+  else if (mode === 'm15' && !(keep && S.city.kinds.length > 1)) S.city.kinds = [...KINDS4];
+  tkKinds(null, S.city.kinds);
   if (S.city.like && mode !== 'like') clearLike();
   if (mode !== 'school' && S.city.show.prop) S.city.show.prop = false;
   S.city.color = mode;
 }
-async function setCityColor(mode) {
+// a tick in the legend: in a walking topic the topic becomes the ticked kinds, elsewhere only the markers change
+async function toggleKind(q) {
+  const walk = ACCESS[S.city.color] || S.city.color === 'm15', had = S.city.kinds.includes(q);
+  const ks = KINDS4.filter(x => (x === q ? !had : S.city.kinds.includes(x)));
+  if (walk && !ks.length) { renderLegend(); return flashHint(t('pick.one')); }
+  S.city.kinds = ks;
+  if (!walk) { tkKinds(map, ks); return renderLegend(); }
+  stopStory();
+  await setCityColor(ks.length === 1 ? ks[0] : 'm15', true);
+}
+async function setCityColor(mode, keep) {
   const hadProp = S.city.show.prop;
-  cityTopic(mode);
+  cityTopic(mode, keep);
+  if (mode === 'm15') { if (multiN() < 4) await tkCells(); farMulti(); }
   if (hadProp && !S.city.show.prop) { if (S.city.sel?.type === 'p') clearSel(); tkShow(map, true, S.city.show); }
   bldLook(); relabel(); renderChrome(); renderCity(); renderLegend();
   if (S.city.exploded) { tkShow(map, false); setPlate(map, 'cut', 'walk', cutWalk(S.city.center, plateMetric(), CUT_R)); if (S.city.cut) setPlateTexts(plateTexts(S.city.cut.st, S.city.cut.meta)); }
@@ -1141,7 +1323,7 @@ function applyI18n() {
 }
 function renderRail() {
   const el = $('#rail'); if (!el) return;
-  el.innerHTML = `<h4>${t('rail.title')}</h4>` + TOPICS.map(([g, ks]) => `<div class="g">${t(g)}</div>` + ks.map(k => `<button type="button" data-tp="${k}" class="${k === S.city.color ? 'on' : ''}"><i style="background:${TOPIC_COLOR[k]}"></i>${t('tp.' + k)}</button>`).join('')).join('');
+  el.innerHTML = `<h4>${t('rail.title')}</h4>` + TOPICS.map(([g, ks]) => `<div class="g">${t(g)}</div>` + ks.map(k => `<button type="button" data-tp="${k}" class="${k === S.city.color && !(k === 'm15' && multiN() < 4) ? 'on' : ''}"><i style="background:${TOPIC_COLOR[k]}"></i>${t('tp.' + k)}</button>`).join('')).join('');
   el.querySelectorAll('[data-tp]').forEach(b => b.onclick = () => { stopStory(); topicPop(false); setCityColor(b.dataset.tp); });
 }
 function topicPop(show = $('#rail').hidden) {
@@ -1150,6 +1332,7 @@ function topicPop(show = $('#rail').hidden) {
 }
 // small line icons of the map buttons
 const ICON = {
+  ns: '<path d="M8 2.8v10.4M2.8 8h10.4"/>',
   area: '<rect x="2.5" y="2.5" width="11" height="11" rx="1.5" stroke-dasharray="2.6 2.1"/>',
   x3d: '<path d="M8 1.8 14 4.9 8 8 2 4.9Z"/><path d="M2 8.1 8 11.2l6-3.1"/><path d="M2 11.1 8 14.2l6-3.1"/>',
   orbit: '<path d="M13.4 8.2a5.4 5.4 0 1 1-1.7-4.1"/><path d="M13.6 2.2v2.9h-2.9"/>',
@@ -1166,6 +1349,7 @@ function renderHint(text) {
   if (S.mode !== 'city' || !T.meta || !$('#story').hidden) k = '';
   else if (S.tool === 'area') k = 'hint.area';
   else if (S.tool === 'measure') k = 'hint.measure';
+  else if (S.tool === 'school') k = 'hint.ns';
   else if (S.city.placing) k = 'hint.place';
   else if (S.city.building) k = 'hint.building';
   else if (S.city.exploded) k = 'hint.exploded';
@@ -1185,9 +1369,10 @@ function renderChrome() {
   a.innerHTML = lbl('area', drawing ? t(S.draw && S.draw.pts.length >= 3 ? 'bar.done' : 'bar.cancel') : t('bar.area'));
   a.title = t('bar.area.tip'); a.setAttribute('aria-pressed', drawing);
   const x = $('#btnX3d'), o = $('#btnOrbit'), tp = $('#btnTopic');
+  const nb = $('#btnNew'); nb.innerHTML = lbl('ns', t('bar.ns')); nb.title = t('bar.ns.tip'); nb.setAttribute('aria-pressed', S.tool === 'school');
   x.innerHTML = lbl('x3d', t(S.city.exploded ? 'bar.x3d.off' : 'bar.x3d')); x.title = t('bar.x3d.tip'); x.setAttribute('aria-pressed', !!S.city.exploded);
   o.innerHTML = lbl('orbit', t('bar.orbit')); o.title = t('bar.orbit.tip'); o.setAttribute('aria-pressed', !!S.city.orbiting);
-  tp.innerHTML = `<i style="background:${TOPIC_COLOR[S.city.color] || '#1d1d1b'}"></i><small>${t('bar.topic')}</small><b>${esc(t('tp.' + S.city.color))}</b>${ico('chev')}`; tp.title = t('bar.topic.tip');
+  tp.innerHTML = `<i style="background:${TOPIC_COLOR[S.city.color] || '#1d1d1b'}"></i><small>${t('bar.topic')}</small><b>${esc(topicName())}</b>${ico('chev')}`; tp.title = t('bar.topic.tip');
   $('#storyPrev').setAttribute('aria-label', t('st.prev')); $('#storyClose').setAttribute('aria-label', t('act.close'));
   if (city && T.meta) { renderRail(); renderHint(); }
 }
@@ -1201,6 +1386,7 @@ function switchLang(l) {
   const sel = S.city.sel;
   if (sel?.type === 'b' && sel.routes) { for (const m of S.city.pins) m.remove(); S.city.pins = Object.values(sel.routes).map(b => pin([b.site.lon, b.site.lat], `${kindName(b.site.k)} · ${walkMin(b.d)}`)); }
   if (!$('#morePop').hidden) morePop(true);
+  if (DASH.mod) DASH.mod.setDashLang(l);
   render(); renderLegend();
   if (storyI >= 0) { steps = storySteps(); storyLabels(); updateStoryCap(); }
 }
@@ -1212,13 +1398,14 @@ function morePop(show = $('#morePop').hidden) {
   { const r = $('#btnMore').getBoundingClientRect(), c = $('.map-card').getBoundingClientRect(); el.style.left = Math.max(14, Math.round(r.right - c.left - 268)) + 'px'; }
   const mi = (id, key, on, cls = '') => `<button type="button" class="mi${on ? ' on' : ''} ${cls}" id="${id}">${t(key)}</button>`;
   const LY = [['bld', '#f7f5f0'], ['roads', '#8d99a6'], ['green', '#6f8a47'], ['water', '#93b1cd'], ['poi', POI_COLORS.school], ['cells', ACCESS_RAMP[2]]];
-  el.innerHTML = mi('mRuler', 'more.ruler', S.tool === 'measure')
+  el.innerHTML = mi('mUpload', 'more.upload', !!S.city.user) + mi('mRuler', 'more.ruler', S.tool === 'measure')
     + mi('mSite', 'more.site', S.city.placing, 'gov-only')
     + mi('mSat', 'more.sat', S.city.sat)
     + (S.city.sat ? `<div class="sat"><span>${S2_YEARS[0]}</span><input type="range" id="mSatT" min="0" max="100" value="${Math.round(100 * S.city.satT)}" aria-label="${t('more.sat')}"><span>${S2_YEARS[1]}</span></div>` : '')
     + `<h4>${t('more.layers')}</h4><div class="layers-list">${LY.map(([k, col]) => `<label><input type="checkbox" data-cl="${k}" ${S.city.show[k] !== false ? 'checked' : ''}><i style="background:${col};border:1px solid #cfc9bc"></i>${t('ly.' + k)}</label>`).join('')}</div>`;
   const on = (id, fn) => { const b = $(id); if (b) b.onclick = fn; };
   on('#mRuler', () => { morePop(false); setTool(S.tool === 'measure' ? null : 'measure'); });
+  on('#mUpload', () => { morePop(false); $('#fileUp').click(); });
   on('#mSite', () => { morePop(false); setTool(null, true); clearDraw(); S.city.placing = true; map.getCanvas().style.cursor = 'crosshair'; renderCity(); });
   on('#mSat', () => { S.city.sat = !S.city.sat; tkSatellite(map, S.city.sat, S.city.satT); if (!S.city.sat) tkShow(map, true, S.city.show); bldLook(); morePop(true); });
   const sl = $('#mSatT'); if (sl) sl.oninput = () => { S.city.satT = sl.value / 100; tkSatellite(map, true, S.city.satT); };
@@ -1260,6 +1447,7 @@ function drawTool() {
 }
 function toolClick(e) {
   const d = S.draw; if (!d) return;
+  if (d.kind === 'school') { setTool(null, true); return placeSchool([e.lngLat.lng, e.lngLat.lat]); }
   if (d.kind === 'area' && d.pts.length >= 3) { const a = map.project(d.pts[0]); if (Math.hypot(a.x - e.point.x, a.y - e.point.y) < 12) return finishArea(); }
   d.pts.push([+e.lngLat.lng.toFixed(6), +e.lngLat.lat.toFixed(6)]);
   drawTool(); renderChrome(); renderCity();
@@ -1316,6 +1504,71 @@ function printReport() { buildPrint(); setTimeout(() => window.print(), 80); }
 
 /* ---------- cards of what is selected on the map ---------- */
 const cardHead = (title, id, label) => `<div class="h"><b>${title}</b><button type="button" id="${id}">${label || t('act.close')}</button></div>`;
+/* ---------- the user's own file on the map ---------- */
+const USER_COLOR = '#6b4fa0';   // not a colour of the facilities or of the ramps
+const USER_LAYERS = ['user-pg', 'user-ln', 'user-pt'];
+async function loadUserFile(file) {
+  try { const r = await readGeoFile(file); if (S.mode !== 'city') await setMode('city'); showUser(r); }
+  catch (err) { flashHint(t('up.err.' + (err.code || 'format'))); }
+}
+function showUser(r) {
+  S.city.user = { fc: r.fc, name: r.name || t('up.title'), n: r.n ?? r.fc.features.length, kinds: r.kinds || null, bbox: r.bbox || null };
+  if (!map.getSource('user')) {
+    map.addSource('user', { type: 'geojson', data: r.fc });
+    map.addLayer({ id: 'user-pg', type: 'fill', source: 'user', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': USER_COLOR, 'fill-opacity': 0.28, 'fill-outline-color': USER_COLOR } });
+    map.addLayer({ id: 'user-ln', type: 'line', source: 'user', filter: ['!=', ['geometry-type'], 'Point'], paint: { 'line-color': USER_COLOR, 'line-width': 2.2 } });
+    map.addLayer({ id: 'user-pt', type: 'circle', source: 'user', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-color': USER_COLOR, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3.5, 15, 7], 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.4 } });
+  } else map.getSource('user').setData(r.fc);
+  for (const id of USER_LAYERS) map.setLayoutProperty(id, 'visibility', 'visible');
+  const b = S.city.user.bbox;
+  if (b && b[2] - b[0] < 3 && b[3] - b[1] < 3) map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: { top: 110, bottom: 130, left: 240, right: 70 }, maxZoom: 14.5, pitch: map.getPitch(), duration: 1400 });
+  renderCity(); renderLegend(); panel.scrollTop = 0;
+}
+function clearUser() {
+  S.city.user = null; clearUploaded();
+  if (map.getSource('user')) for (const id of USER_LAYERS) map.setLayoutProperty(id, 'visibility', 'none');
+  renderCity();
+}
+function userHit(point) {
+  if (!S.city.user || !map.getLayer('user-pt')) return null;
+  return map.queryRenderedFeatures([[point.x - 4, point.y - 4], [point.x + 4, point.y + 4]], { layers: USER_LAYERS })[0] || null;
+}
+function userTip(f) {
+  const p = f.properties || {}, keys = Object.keys(p), nameKey = keys.find(k => /^(name|nom|nomi|название|title)$/i.test(k));
+  const rows = keys.filter(k => k !== nameKey).slice(0, 4).map(k => `<br><span class="m">${esc(k)}:</span> ${esc(String(p[k]))}`).join('');
+  return `<b>${esc(nameKey ? String(p[nameKey]) : S.city.user.name)}</b>${rows}`;
+}
+function userCard() {
+  const u = S.city.user; if (!u) return '';
+  const k = u.kinds;
+  return `<div class="r-card">${cardHead(`${t('up.title')} · ${esc(u.name)}`, 'upX', t('up.remove'))}<div class="kv">
+    <span>${t('up.n', { n: nInt(u.n) })}</span><span>${k ? t('up.kinds', { p: nInt(k.point), l: nInt(k.line), g: nInt(k.polygon) }) : ''}</span></div>
+    <div class="m">${t('up.note')}</div><button class="r-link" id="upDash" type="button">${t('up.dash')} →</button></div>`;
+}
+
+/* ---------- the analytics section ---------- */
+const DASH = { mod: null, mounting: null };
+async function openDash() {
+  stopStory(); stopOrbit(); setTool(null, true); morePop(false); topicPop(false); cityHover(null);
+  const el = $('#dash');
+  el.hidden = false; document.body.classList.add('dash-on');
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.mode === 'dash'));
+  S.dash = true; writeHash();
+  if (!DASH.mod) {
+    DASH.mounting ||= import('./dash.js').then(async mod => { await mod.mountDash(el, { lang: lang() }); DASH.mod = mod; });
+    await DASH.mounting;
+  }
+  if (S.dash) DASH.mod.showDash();
+}
+function closeDash() {
+  if (!S.dash) return;
+  S.dash = false;
+  $('#dash').hidden = true; document.body.classList.remove('dash-on');
+  if (DASH.mod) DASH.mod.hideDash();
+  const tab = S.mode === 'city' || S.mode === 'country' ? S.mode : S.back;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.mode === tab));
+  writeHash();
+}
 function rulerCard() {
   const d = S.draw; if (!d || d.kind !== 'measure') return '';
   let m = 0; for (let i = 1; i < d.pts.length; i++) m += distM(d.pts[i - 1], d.pts[i]);
@@ -1354,6 +1607,19 @@ function selCard() {
       <span>${t('s.in15')}</span><span>≈ ${nInt(r100(x.p15 || 0))} ${t('u.ppl')}</span>
       ${x.k === 'school' && x.kids ? `<span>${t('s.kids')}</span><span>≈ ${nInt(r100(x.kids))}</span>` : ''}
     </div><div class="m">${t('s.zone')}</div></div>`;
+  }
+  if (s.type === 'n') {
+    const g = s.res, row = (a, b) => `<span>${a}</span><span>${b}</span>`;
+    const again = `<button class="r-link" id="nsAgain" type="button">${t('ns.again')} →</button>`;
+    if (!g) return `<div class="r-card">${cardHead(t('ns.title'), 'selX')}<div class="m">…</div></div>`;
+    if (g.far) return `<div class="r-card">${cardHead(t('ns.title'), 'selX')}<div class="m">${t('ns.far')}</div>${again}</div>`;
+    // the shares are the ones of the report (pipeline figures), lowered by the residents the school brings within 15 minutes
+    const sh = (name, sc, gain) => { const X = scopeStats(sc), v = X.far.school; return v == null ? '' : row(esc(t('ns.share', { p: name })), `${pct(v)} → <b>${pct(Math.max(0, v - gain / X.pop))}</b>`); };
+    return `<div class="r-card ns-card">${cardHead(t('ns.title'), 'selX')}
+      <div class="bigline"><b id="nsGain">+${g.counting ? 0 : nInt(r100(g.gained))}</b> ${t('ns.gain')}</div>
+      <div class="kv">${row(t('ns.kids'), '≈ ' + nInt(r100(g.kids)))}${row(t('ns.zone'), '≈ ' + nInt(r100(g.zone)) + ' ' + t('u.ppl'))}
+      ${g.district ? sh(dShort(D.byId[g.district]), { kind: 'district', id: g.district }, g.dGain) : ''}${sh(t('hd.tab.city'), { kind: 'city' }, g.gained)}</div>
+      ${!g.counting && g.gained < 50 ? `<div class="m">${t('ns.none')}</div>` : ''}<div class="m">${t('ns.note')}</div>${again}</div>`;
   }
   const p = T.meta.school_sites[s.i];
   return `<div class="r-card">${cardHead(t('p.title', { n: s.i + 1 }), 'selX')}
@@ -1398,7 +1664,7 @@ function renderCity() {
   const title = area ? t(S.area.auto ? 'r.area.sq' : 'r.area') : d ? dName(d) : t('hd.tab.city');
   const meta = area ? t('r.meta.area', { ha: n1(X.ha), pop: rk(X.pop) }) : t(d ? 'r.meta.district' : 'r.meta.city', { pop: nInt(X.pop) });
   const ovRows = [...KINDS4.map(q => [q, X.far[q] == null ? null : 1 - X.far[q], 1 - C.far[q]]), ['m15', X.m15 ? X.m15[4] : null, C.m15[4]]];
-  const ov = `<div class="r-sec"><h3>${t('r.ov')}<small>${t(sc.kind === 'city' ? 'r.ov.note1' : 'r.ov.note')}</small></h3>${ovRows.map(([q, v, cv]) => `<button type="button" class="ov-row${q === mode ? ' on' : ''}" data-tp="${q}">
+  const ov = `<div class="r-sec"><h3>${t('r.ov')}<small>${t(sc.kind === 'city' ? 'r.ov.note1' : 'r.ov.note')}</small></h3>${ovRows.map(([q, v, cv]) => `<button type="button" class="ov-row${(mode === 'm15' && multiN() < 4 ? S.city.kinds.includes(q) : q === mode) ? ' on' : ''}" data-tp="${q}">
       <span class="ov-n">${t(q === 'm15' ? 'r.ov.all' : 'tp.' + q)}</span><span class="ov-bar"><i style="width:${v == null ? 0 : 100 * v}%"></i>${sc.kind === 'city' ? '' : `<u style="left:${100 * cv}%"></u>`}</span><span class="ov-v">${v == null ? '—' : pct(v)}</span></button>`).join('')}
       ${sc.kind === 'city' ? '' : verdict(X, C)}</div>`;
   const rows = area ? [] : topicRows(mode), vs = rows.map(r => r.v), lo = Math.min(0, ...vs), hi = Math.max(...vs, 0) || 1;
@@ -1406,7 +1672,7 @@ function renderCity() {
       <span class="bar-mini"><i style="width:${Math.max(3, 100 * (r.v - lo) / ((hi - lo) || 1))}%"></i></span></li>`).join('')}</ol></div>`;
   panel.innerHTML = `<div class="r-crumbs">${back ? `<button type="button" id="cAll">← ${esc(back)}</button>` : ''}</div>
     <h1 class="r-title">${esc(title)}</h1><p class="r-meta">${meta}</p>
-    ${rulerCard()}${selCard()}${siteCard()}
+    ${userCard()}${rulerCard()}${selCard()}${siteCard()}
     ${empty ? `<div class="empty" style="margin-top:16px">${t('area.empty')}</div>` : topicBlock(mode, X, sc, C) + ov}
     ${area ? insideBlock(X) : list}
     ${howBlock(mode, sc)}
@@ -1418,6 +1684,9 @@ function renderCity() {
   panel.querySelectorAll('#yrs .bars div').forEach(b => b.onclick = () => { stopYears(false); showYear(+b.dataset.y); });
   on('#cAll', () => { if (S.area) { clearDraw(); cityCamera(1200); renderCity(); renderLegend(); } else focusDistrict(null); });
   on('#selX', () => clearSel(true));
+  on('#nsAgain', () => setTool('school'));
+  on('#upX', () => clearUser());
+  on('#upDash', () => openDash());
   on('#drawX', () => { setTool(null, true); clearDraw(); renderCity(); });
   on('#selSite', () => { const c = S.city.sel.c; S.sim.site = { lng: c[0], lat: c[1] }; const id = districtAt(c); if (id) S.sel = id; clearSel(); placeSite(); renderCity(); renderLegend(); });
   on('#cSiteOff', () => { S.sim.site = null; clearDev(); renderCity(); renderLegend(); });

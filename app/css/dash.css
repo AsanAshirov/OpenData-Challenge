@@ -1,0 +1,179 @@
+/* Analytics dashboard. Uses the tokens of style.css and pro.css; every class is prefixed dz- so nothing leaks into the map screens. */
+.dz { overflow-y: auto; padding: 18px 22px 48px; background: var(--paper); color: var(--ink); font: 14px/1.45 var(--font); position: relative; }
+.dz *, .dz *::before, .dz *::after { box-sizing: border-box; }
+.dz-wrap { max-width: 1840px; margin: 0 auto; }
+#dash.dz-solo { position: fixed; inset: 64px 0 0 0; }
+
+/* header row */
+.dz-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 4px 2px 16px; }
+.dz-head h1 { font: 600 28px/1.1 var(--font-d); letter-spacing: -.01em; margin: 0 0 6px; }
+.dz-head p { margin: 0; color: var(--ink-2); font-size: 13.5px; max-width: 640px; }
+.dz-ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dz-ctl label { font: 600 10.5px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-right: 2px; }
+.dz select, .dz-btn { height: 36px; border-radius: var(--rc); border: 1px solid var(--line); background: #fff; color: var(--ink); font: 600 13px/1 var(--font); padding: 0 12px; cursor: pointer; }
+.dz select { padding-right: 28px; min-width: 190px; }
+.dz select:hover, .dz-btn:hover { background: #f6f4ee; }
+.dz select:focus-visible, .dz-btn:focus-visible, .dz-chip:focus-visible, .dz-brow:focus-visible, .dz-mrow:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.dz-btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+.dz-btn.dark:hover { background: #33322f; }
+.dz-btn[hidden] { display: none; }
+.dz-err { color: var(--accent-ink); font-size: 12.5px; flex-basis: 100%; text-align: right; }
+
+/* grid and cards */
+.dz-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.dz-card { background: #fff; border: 1px solid var(--line); border-radius: var(--rk); padding: 16px 18px 13px; min-width: 0; display: flex; flex-direction: column; }
+.dz-card > h3 { font: 600 15px/1.25 var(--font); margin: 0; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.dz-card > .dz-s { color: var(--ink-2); font-size: 12.5px; margin: 3px 0 0; }
+.dz-card > .dz-src { color: var(--ink-3); font-size: 11.5px; line-height: 1.4; margin: auto 0 0; padding-top: 10px; }
+.dz-card[hidden] { display: none; }
+.dz-body { margin-top: 12px; min-width: 0; }
+.dz-note { font-size: 12.5px; color: var(--ink-2); margin: 8px 0 0; }
+.dz-empty { color: var(--ink-3); font-size: 13px; padding: 18px 0; }
+.dz-c12 { grid-column: span 12; } .dz-c8 { grid-column: span 8; } .dz-c7 { grid-column: span 7; } .dz-c6 { grid-column: span 6; }
+.dz-c5 { grid-column: span 5; } .dz-c4 { grid-column: span 4; } .dz-c2 { grid-column: span 2; }
+@media (max-width: 1400px) {
+  .dz-c2 { grid-column: span 4; } .dz-c7, .dz-c5 { grid-column: span 12; }
+  .dz-c4 { grid-column: span 6; } .dz-c4.dz-wide { grid-column: span 12; }
+}
+
+/* KPI tiles */
+.dz-kpi { padding: 14px 16px 12px; }
+.dz-kpi .dz-kl { font: 600 10.5px/1.25 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); min-height: 26px; }
+.dz-kpi .dz-kv { font: 700 30px/1.05 var(--font-n); letter-spacing: -.025em; margin-top: 6px; white-space: nowrap; }
+.dz-kpi .dz-kv small { font: 500 13px/1 var(--font); letter-spacing: 0; color: var(--ink-2); margin-left: 4px; }
+.dz-kpi .dz-kc { font-size: 12.5px; color: var(--ink); margin-top: 6px; min-height: 18px; }
+.dz-kpi .dz-kn { font-size: 11.5px; color: var(--ink-3); margin-top: 4px; line-height: 1.35; }
+
+/* 3D model */
+.dz-maphead { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.dz-maphead > div:first-child { min-width: 0; flex: 1 1 260px; }
+.dz-maphead h3 { font: 600 15px/1.25 var(--font); margin: 0; }
+.dz-maphead p { color: var(--ink-2); font-size: 12.5px; margin: 3px 0 0; }
+.dz-stage { position: relative; margin-top: 8px; height: 430px; border-radius: 10px; background: var(--card-2); overflow: hidden; }
+.dz-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.dz-stage canvas.drag { cursor: grabbing; }
+.dz-yearbig { position: absolute; left: 14px; top: 10px; pointer-events: none; }
+.dz-yearbig b { font: 700 34px/1 var(--font-n); letter-spacing: -.02em; }
+.dz-yearbig i { font: 600 10.5px/1 var(--font); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); margin-left: 8px; }
+.dz-yearbig span { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+.dz-scale { position: absolute; right: 12px; top: 12px; background: rgba(255, 255, 255, .92); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px 6px; font-size: 11px; color: var(--ink-2); pointer-events: none; }
+.dz-scale div { display: flex; gap: 2px; margin-bottom: 3px; }
+.dz-scale i { width: 26px; height: 8px; display: block; }
+.dz-scale span { display: flex; justify-content: space-between; gap: 10px; }
+.dz-time { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.dz-time input[type=range] { flex: 1; accent-color: var(--ink); min-width: 120px; height: 20px; }
+.dz-time .dz-yl { font: 600 12px/1 var(--font-n); color: var(--ink-2); min-width: 34px; text-align: right; }
+.dz-time.off input, .dz-time.off .dz-yl { opacity: .4; }
+.dz-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.dz-chips > span { font: 600 10.5px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-right: 4px; }
+.dz-chip { height: 28px; padding: 0 10px 0 8px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: 500 12.5px/1 var(--font); color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.dz-chip i { width: 9px; height: 9px; border-radius: 50%; display: block; opacity: .45; }
+.dz-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.dz-chip[aria-pressed="true"] i { opacity: 1; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .85); }
+.dz-chip[hidden] { display: none; }
+
+/* bars, dumbbells */
+.dz-brow { display: grid; grid-template-columns: 112px minmax(0, 1fr) 74px; align-items: center; gap: 10px; height: 27px; border-radius: 6px; padding: 0 6px; margin: 0 -6px; cursor: pointer; font-size: 13px; }
+.dz-brow.plain { cursor: default; }
+.dz-brow:not(.plain):hover { background: #f6f4ee; }
+.dz-brow.sel { background: var(--accent-soft); font-weight: 600; }
+.dz-bl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dz-bt { position: relative; height: 12px; }
+.dz-bt > i { position: absolute; top: 0; bottom: 0; border-radius: 3px; min-width: 2px; }
+.dz-bt > b { position: absolute; top: -8px; bottom: -8px; width: 0; border-left: 1.5px dashed var(--ink-2); }
+.dz-bt > u { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: #fff; border: 2px solid var(--ink-2); }
+.dz-bt > u.b { background: var(--accent); border-color: #fff; box-shadow: 0 0 0 1px var(--accent); }
+.dz-bt > s { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--hair-2); }
+.dz-bv { text-align: right; font: 600 12.5px/1 var(--font-n); white-space: nowrap; }
+.dz-brow.wide { grid-template-columns: 112px minmax(0, 1fr) 96px; }
+.dz-refcap { display: grid; grid-template-columns: 112px minmax(0, 1fr) 74px; gap: 10px; font-size: 11px; color: var(--ink-2); height: 16px; }
+.dz-refcap.wide { grid-template-columns: 112px minmax(0, 1fr) 96px; }
+.dz-refcap > div { position: relative; }
+.dz-refcap span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.dz-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin-top: 8px; align-items: center; }
+.dz-legend i { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--ink); vertical-align: middle; margin-right: 6px; }
+.dz-legend i.dash { border-top-style: dashed; }
+.dz-legend i.band { height: 9px; border: 0; opacity: .18; }
+.dz-legend i.dot { width: 10px; height: 10px; border: 2px solid var(--ink-2); border-radius: 50%; background: #fff; }
+.dz-legend i.dot.b { background: var(--accent); border-color: var(--accent); }
+.dz-legend i.sq { width: 10px; height: 10px; border: 0; border-radius: 2px; }
+.dz-legend b { color: var(--ink); font-weight: 600; margin-left: 4px; }
+
+/* matrix */
+.dz-mx { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: 12.5px; table-layout: fixed; }
+.dz-mx th { font: 600 11px/1.2 var(--font); color: var(--ink-2); text-align: center; padding: 2px 2px 6px; vertical-align: bottom; }
+.dz-mx th:first-child, .dz-mx td:first-child { text-align: left; width: 118px; padding-left: 6px; }
+.dz-mx td { height: 26px; text-align: center; font: 600 12px/1 var(--font-n); border-radius: 4px; }
+.dz-mx td:first-child { font: 400 13px/1 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dz-mrow { cursor: pointer; }
+.dz-mrow:hover td:first-child { text-decoration: underline; }
+.dz-mrow.sel td:first-child { font-weight: 600; box-shadow: inset 3px 0 0 var(--ink); }
+.dz-mrow.city td { border-top: 0; } .dz-mrow.city td:first-child { font-weight: 600; }
+.dz-mx .lt { color: #fff; }
+
+/* charts */
+.dz svg { display: block; overflow: visible; }
+.dz-ax { font: 11px/1 var(--font); fill: var(--ink-3); }
+.dz-grid-l { stroke: var(--hair); stroke-width: 1; shape-rendering: crispEdges; }
+.dz-zero { stroke: var(--ink-3); stroke-width: 1; shape-rendering: crispEdges; }
+.dz-cross { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+.dz-mark { stroke: var(--accent); stroke-width: 1.5; pointer-events: none; }
+.dz-split { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 3; }
+.dz-col { cursor: default; }
+.dz-col:hover { opacity: .8; }
+.dz-trio { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.dz-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dz-mini > h4 { font: 600 12.5px/1.2 var(--font); margin: 0 0 2px; color: var(--ink); display: flex; justify-content: space-between; gap: 8px; }
+.dz-mini > h4 span { font: 600 12.5px/1.2 var(--font-n); color: var(--ink-2); white-space: nowrap; }
+
+/* stacked bar for shifts */
+.dz-stack { display: flex; height: 26px; border-radius: 5px; overflow: hidden; gap: 2px; background: #fff; margin: 4px 0 10px; }
+.dz-stack i { display: block; min-width: 2px; }
+.dz-lrow { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 4px 0; border-top: 1px solid var(--hair); }
+.dz-lrow:first-of-type { border-top: 0; }
+.dz-lrow i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; }
+.dz-lrow b { font: 600 13px/1.3 var(--font-n); }
+.dz-lrow small { color: var(--ink-3); font-size: 12px; margin-left: 8px; }
+
+/* age pyramid */
+.dz-pyr { font-size: 11.5px; }
+.dz-pyr .hd { display: grid; grid-template-columns: 1fr 44px 1fr; color: var(--ink-2); font-weight: 600; margin-bottom: 4px; }
+.dz-pyr .hd span:first-child { text-align: right; } .dz-pyr .hd span:nth-child(2) { text-align: center; font-weight: 400; color: var(--ink-3); }
+.dz-prow { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; height: 13px; }
+.dz-prow span { text-align: center; color: var(--ink-3); font-size: 10.5px; }
+.dz-prow div { height: 10px; position: relative; }
+.dz-prow div i { position: absolute; top: 0; bottom: 0; background: var(--blue); border-radius: 2px; }
+.dz-prow div:first-child i { right: 0; } .dz-prow div:last-child i { left: 0; }
+.dz-prow:hover div i { background: var(--ink); }
+
+/* OSM table */
+.dz-osm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 26px; }
+.dz-osm h4 { font: 600 10.5px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 2px 0 6px; }
+.dz-orow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 4px 0; border-top: 1px solid var(--hair); font-size: 13px; }
+.dz-orow.sub { padding-left: 12px; color: var(--ink-2); font-size: 12.5px; border-top-color: transparent; padding-top: 1px; }
+.dz-orow b { font: 600 13px/1.3 var(--font-n); white-space: nowrap; }
+.dz-orow b { text-align: right; }
+.dz-orow small { display: block; color: var(--ink-3); font-weight: 400; font-size: 11px; line-height: 1.2; }
+
+/* uploaded data */
+.dz-up { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr) auto; gap: 26px; align-items: start; }
+.dz-up .big { font: 700 30px/1.05 var(--font-n); letter-spacing: -.02em; }
+.dz-up .nm { font-weight: 600; word-break: break-word; }
+.dz-up dl { margin: 10px 0 0; display: grid; grid-template-columns: auto auto; gap: 4px 14px; font-size: 13px; justify-content: start; }
+.dz-up dt { color: var(--ink-2); } .dz-up dd { margin: 0; font: 600 13px/1.4 var(--font-n); }
+.dz-up .acts { display: flex; flex-direction: column; gap: 8px; }
+.dz-up h4 { font: 600 12.5px/1.2 var(--font); margin: 0 0 6px; }
+@media (max-width: 1100px) { .dz-up { grid-template-columns: 1fr; } .dz-osm { grid-template-columns: 1fr; } }
+
+/* tooltip */
+.dz-tip { position: fixed; z-index: 60; pointer-events: none; background: var(--ink); color: #fff; font: 12px/1.45 var(--font); padding: 7px 10px; border-radius: 7px; white-space: pre-line; max-width: 280px; box-shadow: var(--float); opacity: 0; transition: opacity .08s; }
+.dz-tip.on { opacity: 1; }
+
+/* standalone page */
+.dz-page .topbar .tabs a { height: 32px; padding: 0 14px; border-radius: 8px; font: 600 13.5px/32px var(--font); color: var(--ink-2); text-decoration: none; display: inline-block; }
+.dz-page .topbar .tabs a:hover { color: var(--ink); background: rgba(255, 255, 255, .55); }
+.dz-page .topbar .tabs a.active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(29, 29, 27, .12); }
+.dz-page .topbar .spacer { flex: 1; }
+.dz-page .langs { display: inline-flex; align-items: stretch; }
+.dz-page .langs button { border: 0; background: none; cursor: pointer; }
+.dz-page .langs button.on { background: var(--ink); color: #fff; }
